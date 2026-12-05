@@ -127,3 +127,17 @@ document.getElementById("reset").addEventListener("click", () => {
 
 const initialPrompt = new URLSearchParams(location.search).get("prompt");
 if (initialPrompt) send(initialPrompt);
+
+const wideLayout = window.matchMedia("(min-width: 1025px)");
+function syncPanels() {
+  document.querySelectorAll(".console-panel").forEach((panel) => {
+    if (wideLayout.matches) panel.open = true;
+  });
+}
+if (!wideLayout.matches) document.querySelector(".console-settings").open = false;
+wideLayout.addEventListener("change", syncPanels);
+document.querySelectorAll(".console-panel > summary").forEach((summary) => {
+  summary.addEventListener("click", (event) => {
+    if (wideLayout.matches) event.preventDefault();
+  });
+});

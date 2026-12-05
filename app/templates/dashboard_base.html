@@ -5,6 +5,9 @@
 {%- endmacro %}
 {% block sidebar %}
 <aside class="sidebar">
+  <div class="platform-switch">
+    <a href="/playground">Playground</a><a href="/dashboard">Dashboard</a><a href="/docs">Docs</a><a href="/reference">API reference</a>
+  </div>
   <nav class="side-nav">
     <span class="side-label">Playground</span>
     {{ nav_link("/playground", "playground", "Chat", '<path d="M3 3.5h10v7H7l-3 2.5v-2.5H3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>') }}

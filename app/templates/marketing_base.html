@@ -23,8 +23,26 @@
     <div class="nav-actions">
       <a href="/login" class="nav-signin">Log in</a>
       <a href="/playground" class="button button-ink">Try DumbAI</a>
+      <label for="nav-toggle" class="menu-toggle" aria-label="Open menu">
+        <svg class="icon-open" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="icon-close" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </label>
     </div>
   </div>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle-input" hidden>
+  <nav class="mobile-drawer" aria-label="Mobile">
+    {% for menu in mega_menu %}
+    <details class="drawer-group">
+      <summary>{{ menu.title }}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="drawer-links">{% for href, label, description in menu.links %}<a href="{{ href }}">{{ label }}</a>{% endfor %}</div>
+    </details>
+    {% endfor %}
+    <a href="/blog" class="drawer-link">News</a>
+    <div class="drawer-actions">
+      <a href="/playground" class="button button-ink button-block button-large">Try DumbAI</a>
+      <a href="/login" class="button button-quiet button-block button-large">Log in</a>
+    </div>
+  </nav>
 </header>
 <main>{% block content %}{% endblock %}</main>
 <footer class="site-footer">

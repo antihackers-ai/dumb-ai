@@ -8,15 +8,15 @@
     <span class="grow"></span>
     <span class="muted small mono" id="conversation-id">New conversation</span>
     <button class="button button-quiet" id="reset" type="button">Clear</button>
-    <a class="button button-quiet" href="/docs/chat">View code</a>
-    <button class="button button-quiet" type="button">Save</button>
+    <a class="button button-quiet desktop-only" href="/docs/chat">View code</a>
+    <button class="button button-quiet desktop-only" type="button">Save</button>
   </div>
   <div class="console-body">
-    <section class="console-system">
-      <span class="console-label">System message</span>
+    <details class="console-system console-panel" open>
+      <summary class="console-label">System message</summary>
       <textarea id="system" placeholder="You are a helpful assistant.">You are a helpful assistant for Sample Labs.</textarea>
       <span class="model-hint">Added to DumbAI's base instructions before each message.</span>
-    </section>
+    </details>
     <section class="console-thread">
       <div class="thread-log" id="chat-log">
         <div class="thread-empty" id="chat-empty">
@@ -43,7 +43,8 @@
         <div class="console-totals" id="usage-line"><span>Prompt 0</span><span>Completion 0</span><span>Total 0 tokens</span><span>$0.000000</span></div>
       </form>
     </section>
-    <aside class="console-settings">
+    <details class="console-settings console-panel" open>
+      <summary class="console-label settings-summary">Settings</summary>
       <label class="setting">
         <span class="setting-head">Model</span>
         <select id="model">{% for model in models %}<option value="{{ model.id }}">{{ model.id }}</option>{% endfor %}</select>
@@ -67,7 +68,7 @@
       <label class="setting"><span class="setting-head">Stop sequences</span><input type="text" placeholder="Enter sequence and press Tab"></label>
       <div class="setting-divider"></div>
       <div class="setting"><span class="setting-head">API key</span><span class="key-chip mono">{{ demo_key[:9] }}...{{ demo_key[-4:] }}</span></div>
-    </aside>
+    </details>
   </div>
 </div>
 {% endblock %}

@@ -222,3 +222,93 @@
 .platform .overview-grid > .panel { margin-bottom: 16px; }
 .message-block { grid-template-columns: 96px minmax(0, 1fr); }
 .message-text { overflow-wrap: anywhere; min-width: 0; }
+
+@media (max-width: 1024px) {
+  .platform-bar { padding: 0 10px; }
+  .platform-toggle { display: grid; color: #d4d4d4; }
+  .platform-toggle:hover { background: var(--tint); }
+  .platform-bar-links > a:not(.avatar) { display: none; }
+  .platform-shell, .platform .docs-shell { grid-template-columns: minmax(0, 1fr); }
+  .platform .sidebar, .platform .docs-sidebar { position: fixed; z-index: 80; top: 0; left: 0; bottom: 0; height: auto; width: 280px; transform: translateX(-100%); transition: transform 0.2s ease; overflow-y: auto; display: flex; flex-direction: column; }
+  .platform .docs-sidebar { display: block; }
+  #platform-nav:checked ~ .platform-shell .sidebar, #platform-nav:checked ~ .platform-shell .docs-sidebar { transform: none; box-shadow: 0 0 60px rgba(0, 0, 0, 0.6); }
+  .drawer-backdrop { position: fixed; inset: 0; z-index: 75; background: rgba(0, 0, 0, 0.55); }
+  #platform-nav:checked ~ .drawer-backdrop { display: block; }
+  body:has(#platform-nav:checked) { overflow: hidden; }
+  .platform-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px 2px 12px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+  .platform-switch a { background: var(--tint); border-radius: 7px; padding: 8px 10px; font-size: 13px; color: #d4d4d4; text-align: center; }
+  .platform .app-content { padding: 24px 20px; }
+  .platform .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .platform .overview-grid, .platform .overview-grid.even, .billing-grid, .usage-layout, .detail-layout, .model-card-grid, .role-grid { grid-template-columns: minmax(0, 1fr); }
+  .settings-section { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .platform .panel { overflow-x: auto; }
+  .platform .panel > .data-table { min-width: 640px; }
+  .page-head { flex-wrap: wrap; align-items: flex-start; }
+  .app-search { display: none; }
+  .docs-columns { grid-template-columns: minmax(0, 1fr); padding: 0 20px; gap: 0; }
+  .platform .docs-columns .doc-toc { display: none; }
+  .platform .data-table.compact { display: block; overflow-x: auto; }
+  .truncate, .truncate.wide { max-width: 260px; }
+
+  .playground-console { height: auto; }
+  .console-top { flex-wrap: wrap; height: auto; padding: 12px 16px; gap: 8px; }
+  .desktop-only { display: none; }
+  .console-body { grid-template-columns: minmax(0, 1fr); }
+  .console-system, .console-settings { border: none; border-bottom: 1px solid var(--line); padding: 0 16px; }
+  .console-panel > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 14px 0; }
+  .console-panel > summary::-webkit-details-marker { display: none; }
+  .console-panel > summary::after { content: "+"; font-size: 16px; color: var(--muted); }
+  .console-panel[open] > summary::after { content: "\2212"; }
+  .console-panel[open] { padding-bottom: 16px; }
+  .console-system textarea { min-height: 96px; width: 100%; }
+  .console-settings { order: 3; display: block; overflow: visible; }
+  .console-settings > .setting, .console-settings > .setting-divider, .console-settings > .console-label { margin-bottom: 16px; }
+  .console-thread { order: 2; }
+  .thread-log { min-height: 46vh; padding: 8px 16px; }
+  .thread-empty { padding: 32px 0; }
+  .thread-empty .suggestions { grid-template-columns: 1fr; }
+  .message-block { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 14px 4px; }
+  .message-meta { grid-column: 1; flex-wrap: wrap; }
+  .console-composer { padding: 12px 16px 16px; }
+  .console-totals { flex-wrap: wrap; gap: 6px 14px; }
+}
+
+@media (min-width: 1025px) {
+  .console-panel > summary { list-style: none; pointer-events: none; }
+  .console-panel > summary::-webkit-details-marker { display: none; }
+  .settings-summary { display: none; }
+}
+
+@media (max-width: 560px) {
+  .platform-bar .wordmark span, .project-sep, .project-picker { display: none; }
+  .platform .stat-grid { grid-template-columns: 1fr; }
+  .platform .page-head h1 { font-size: 22px; }
+  .invite-row { flex-direction: column; align-items: stretch; }
+  .model-tile dl { grid-template-columns: 1fr 1fr; }
+  .model-tile-actions { flex-wrap: wrap; }
+  .chart-labels span { font-size: 9px; }
+  .head-actions { flex-wrap: wrap; }
+  .danger { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+@media (max-width: 1024px) {
+  .toolbar { flex-wrap: wrap; }
+  .toolbar-search { max-width: none; flex-basis: 100%; }
+  .toolbar .segmented { overflow-x: auto; max-width: 100%; }
+}
+@media (max-width: 560px) {
+  .tabs-nav { overflow-x: auto; }
+  .tabs-nav a { white-space: nowrap; padding: 10px 10px; }
+}
+@media (min-width: 1025px) {
+  .playground-console { grid-template-rows: auto minmax(0, 1fr); }
+  .console-panel::details-content { display: contents; }
+  .console-system { display: flex; flex-direction: column; gap: 10px; }
+  .console-settings { display: flex; flex-direction: column; gap: 18px; }
+}
+@media (min-width: 600px) and (max-width: 1024px) {
+  .usage-side { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 1024px) {
+  .platform .panel > .data-table td { white-space: nowrap; }
+  .platform .doc .data-table.compact td:last-child { min-width: 220px; }
+}
