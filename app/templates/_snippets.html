@@ -1,0 +1,34 @@
+{% macro curl_snippet(demo_key) -%}
+curl "http://localhost:8084/v1/chat" \
+  -H "Authorization: Bearer {{ demo_key }}" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "dumb-1", "message": "Write a tagline for a coffee cart"}'
+{%- endmacro %}
+{% macro python_snippet(demo_key) -%}
+import httpx
+
+response = httpx.post(
+    "http://localhost:8084/v1/chat",
+    headers={"Authorization": "Bearer {{ demo_key }}"},
+    json={"model": "dumb-1", "message": "Write a tagline for a coffee cart"},
+)
+print(response.json()["message"]["content"])
+{%- endmacro %}
+{% macro javascript_snippet(demo_key) -%}
+const response = await fetch("http://localhost:8084/v1/chat", {
+  method: "POST",
+  headers: {
+    "Authorization": "Bearer {{ demo_key }}",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({ model: "dumb-1", message: "Write a tagline for a coffee cart" }),
+});
+const answer = await response.json();
+console.log(answer.message.content);
+{%- endmacro %}
+{% macro photo(name, alt, ratio) -%}
+<figure class="photo-slot" style="aspect-ratio: {{ ratio }}">
+  <img src="/static/images/photos/{{ name }}.jpg" alt="{{ alt }}" loading="lazy" onerror="this.remove()">
+  <figcaption class="photo-slot-label">{{ name }}.jpg</figcaption>
+</figure>
+{%- endmacro %}

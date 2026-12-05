@@ -1,0 +1,42 @@
+{% extends "dashboard_base.html" %}
+{% block title %}API keys | DumbAI API{% endblock %}
+{% block crumbs %}<span>{{ account.name }}</span><span class="crumb-sep">/</span><strong>API keys</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>API keys</h1>
+    <p class="muted">Keys let your apps call DumbAI. Anyone with a key can spend from this account.</p>
+  </div>
+  <form method="post" action="/dashboard/keys"><button class="button button-ink" type="submit">Create key</button></form>
+</div>
+{% if created %}
+<div class="notice">
+  <strong>New key created.</strong> Copy it now.
+  <code class="key-reveal">{{ created }}</code>
+</div>
+{% endif %}
+<div class="panel">
+  <table class="data-table">
+    <thead><tr><th>Name</th><th>Key</th><th>Created</th><th>Requests</th><th>Spend limit</th><th>Permissions</th><th></th></tr></thead>
+    <tbody>
+      {% for key in keys %}
+      <tr>
+        <td><strong>{{ key.name }}</strong><div class="muted small mono">{{ key.id }}</div></td>
+        <td><span class="key-chip mono" data-key="{{ key.value }}">{{ key.masked }}</span></td>
+        <td class="muted">{{ key.created }}</td>
+        <td class="mono">{{ "{:,}".format(key.usage.requests) }}</td>
+        <td>{% if key.spend_limit is none %}<span class="pill pill-quiet">No limit</span>{% else %}${{ key.spend_limit }}{% endif %}</td>
+        <td class="muted">All</td>
+        <td class="row-actions"><button class="ghost-button" data-copy-key="{{ key.value }}">Copy</button></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="panel panel-pad tip">
+  <h3>Using a key</h3>
+  <p class="muted">Send it as a bearer token on every request.</p>
+<pre class="code-block bordered"><code>{% filter highlight %}curl "http://localhost:8084/v1/usage" -H "Authorization: Bearer {{ keys[0].value }}"{% endfilter %}</code></pre>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/tabs.js"></script>{% endblock %}

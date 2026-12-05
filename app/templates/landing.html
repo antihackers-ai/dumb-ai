@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% from "_snippets.html" import curl_snippet, python_snippet, javascript_snippet, photo %}
+{% block title %}DumbAI API | Answers on tap.{% endblock %}
+{% block body_class %}marketing{% endblock %}
+{% block body %}
+<header class="site-nav">
+  <div class="container nav-row">
+    {% include "_wordmark.html" %}
+    <nav class="nav-links">
+      <a href="#models">Models</a>
+      <a href="#pricing">Pricing</a>
+      <a href="/quickstart">Docs</a>
+      <a href="/reference">API reference</a>
+      <a href="/playground">Playground</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="/dashboard/usage" class="nav-signin">Sign in</a>
+      <a href="/dashboard/keys" class="button button-ink">Get an API key</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero container">
+  <div class="hero-copy">
+    <a class="eyebrow" href="/quickstart#tools"><span class="eyebrow-tag">New</span> dumb-1 now calls tools <span aria-hidden="true">&rarr;</span></a>
+    <h1>Answers on tap.</h1>
+    <p class="hero-lede">One endpoint for chat, text generation and tool calls. Send a message, get an answer, pay only for the tokens you use.</p>
+    <div class="hero-actions">
+      <a href="/quickstart" class="button button-ink button-large">Start building</a>
+      <a href="/playground" class="button button-quiet button-large">Open the playground</a>
+    </div>
+    <div class="install-row">
+      <code><span class="prompt-mark">$</span> pip install dumbai</code>
+      <span class="install-note">Python, JavaScript and plain HTTP</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    {{ photo("hero", "A developer at a sunlit desk reading answers on a laptop", "3 / 4") }}
+    <div class="floating-card">
+      <div class="floating-head"><span class="method">POST</span> /v1/chat <span class="floating-status">200 &middot; 184 ms</span></div>
+      <pre class="floating-body"><span class="token-string">"message"</span>: <span class="token-string">"Name my coffee cart"</span>
+
+<span class="token-string">"content"</span>: <span class="token-string">"Grounds for Celebration. Also:</span>
+<span class="token-string">  Bean There, Brewed That."</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="metrics container">
+  <div><strong>184 ms</strong><span>median time to first token</span></div>
+  <div><strong>32K</strong><span>token context window</span></div>
+  <div><strong>99.95%</strong><span>uptime over the last 90 days</span></div>
+  <div><strong>$0.004</strong><span>per 1K tokens on dumb-1</span></div>
+</section>
+
+<section class="section container" id="models">
+  <div class="section-head">
+    <span class="kicker">Models</span>
+    <h2>Two sizes. Same simple API.</h2>
+    <p>Pick the big one for quality, the small one for speed. Switch with one field.</p>
+  </div>
+  <div class="model-grid">
+    <article class="model-card">
+      <div class="model-card-top"><span class="model-name">dumb-1</span><span class="pill">Flagship</span></div>
+      <p>Our most capable model. Long answers, tool calls and conversations that keep context.</p>
+      <dl class="spec-list">
+        <div><dt>Context</dt><dd>32,768 tokens</dd></div>
+        <div><dt>Tools</dt><dd>fetch_url</dd></div>
+        <div><dt>Price</dt><dd>$0.004 / 1K tokens</dd></div>
+      </dl>
+    </article>
+    <article class="model-card">
+      <div class="model-card-top"><span class="model-name">dumb-1-mini</span><span class="pill pill-quiet">Fast</span></div>
+      <p>Small and quick, for autocomplete, tagging and high-volume chat.</p>
+      <dl class="spec-list">
+        <div><dt>Context</dt><dd>8,192 tokens</dd></div>
+        <div><dt>Tools</dt><dd>fetch_url</dd></div>
+        <div><dt>Price</dt><dd>$0.001 / 1K tokens</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="feature-grid">
+    <article class="feature">
+      {{ photo("feature-tools", "Hands on a keyboard beside a notebook of sketched diagrams", "4 / 3") }}
+      <h3>Tools built in</h3>
+      <p>Paste a link and the model reads the page with its fetch_url tool. No glue code.</p>
+    </article>
+    <article class="feature">
+      {{ photo("feature-memory", "Sticky notes arranged in a tidy grid on a pale wall", "4 / 3") }}
+      <h3>Conversations that remember</h3>
+      <p>Pass a conversation_id and the model picks up where you left off. History is one GET away.</p>
+    </article>
+    <article class="feature">
+      {{ photo("feature-usage", "A small team reviewing a chart on a large monitor", "4 / 3") }}
+      <h3>Usage you can see</h3>
+      <p>Requests, tokens and spend per key, updated as you go. No surprises at the end of the month.</p>
+    </article>
+  </div>
+</section>
+
+<section class="code-band">
+  <div class="container code-band-grid">
+    <div class="code-band-copy">
+      <span class="kicker kicker-dark">Quickstart</span>
+      <h2>Your first answer in one request.</h2>
+      <p>Grab a key from the dashboard, send a message, read the reply. That's the whole API.</p>
+      <ul class="check-list">
+        <li>Plain JSON over HTTPS</li>
+        <li>Bearer keys, one per app</li>
+        <li>Usage returned with every response</li>
+      </ul>
+      <a href="/quickstart" class="button button-light">Read the quickstart</a>
+    </div>
+    <div class="code-window" data-tabs>
+      <div class="code-window-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <div class="tab-row">
+          <button class="tab active" data-tab="curl">cURL</button>
+          <button class="tab" data-tab="python">Python</button>
+          <button class="tab" data-tab="javascript">JavaScript</button>
+        </div>
+      </div>
+      <pre class="code-block dark" data-panel="curl"><code>{{ curl_snippet(demo_key) | highlight }}</code></pre>
+      <pre class="code-block dark" data-panel="python" hidden><code>{{ python_snippet(demo_key) | highlight }}</code></pre>
+      <pre class="code-block dark" data-panel="javascript" hidden><code>{{ javascript_snippet(demo_key) | highlight }}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="wide-photo">
+    {{ photo("studio-wide", "A calm open-plan studio at golden hour with people working at long tables", "16 / 9") }}
+    <blockquote class="wide-quote">
+      <p>&ldquo;We wired DumbAI into our support inbox over lunch. It answers the easy ones so we can take the hard ones.&rdquo;</p>
+      <cite>Priya Natarajan, Head of Support, Sample Labs</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section class="section container" id="pricing">
+  <div class="section-head">
+    <span class="kicker">Pricing</span>
+    <h2>Pay for tokens. Nothing else.</h2>
+    <p>Every account starts with $5 in credit. Bills are monthly, by key.</p>
+  </div>
+  <div class="pricing-grid">
+    <article class="price-card">
+      <h3>Pay as you go</h3>
+      <p class="price"><strong>$0</strong> / month</p>
+      <p class="price-note">Plus tokens at list price</p>
+      <ul class="check-list">
+        <li>Both models</li><li>Up to 10 API keys</li><li>Community support</li>
+      </ul>
+      <a href="/dashboard/keys" class="button button-quiet button-block">Get a key</a>
+    </article>
+    <article class="price-card featured">
+      <h3>Scale</h3>
+      <p class="price"><strong>$200</strong> / month</p>
+      <p class="price-note">20% off tokens</p>
+      <ul class="check-list">
+        <li>Unlimited keys</li><li>Usage exports</li><li>Priority routing</li>
+      </ul>
+      <a href="/dashboard/keys" class="button button-ink button-block">Start with Scale</a>
+    </article>
+    <article class="price-card">
+      <h3>Enterprise</h3>
+      <p class="price"><strong>Custom</strong></p>
+      <p class="price-note">Volume pricing and terms</p>
+      <ul class="check-list">
+        <li>Private deployment</li><li>SSO and audit logs</li><li>Named support</li>
+      </ul>
+      <a href="/quickstart" class="button button-quiet button-block">Talk to us</a>
+    </article>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      {% include "_wordmark.html" %}
+      <p>Answers on tap. A sample API by Antihackers. Every key, chat and number here is made up.</p>
+    </div>
+    <div><h4>Product</h4><a href="#models">Models</a><a href="#pricing">Pricing</a><a href="/playground">Playground</a></div>
+    <div><h4>Developers</h4><a href="/quickstart">Quickstart</a><a href="/reference">API reference</a><a href="/openapi.json">OpenAPI spec</a></div>
+    <div><h4>Account</h4><a href="/dashboard/keys">API keys</a><a href="/dashboard/usage">Usage</a><a href="/dashboard/usage#limits">Limits</a></div>
+  </div>
+  <div class="container footer-legal"><span>&copy; 2026 DumbAI. A sample by Antihackers.</span><span>Not a real product. Mistakes left in on purpose.</span></div>
+</footer>
+{% endblock %}
+{% block scripts %}<script src="/static/tabs.js"></script>{% endblock %}

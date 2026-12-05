@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}DumbAI API{% endblock %}</title>
+  <meta name="description" content="A sample chatbot API by Antihackers, with security mistakes left in on purpose.">
+  <link rel="icon" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <div class="sample-banner">
+    <strong>SAMPLE</strong> DumbAI API isn't a real product. It's an Antihackers demo with security mistakes left in on purpose. Don't enter real details.
+  </div>
+  {% block body %}{% endblock %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>
