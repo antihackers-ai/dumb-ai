@@ -1,0 +1,21 @@
+{% extends "docs_base.html" %}
+{% from "_snippets.html" import code, callout %}
+{% block doc %}
+<p class="kicker">Operate</p>
+<h1>Rate limits</h1>
+<p class="doc-lede">Limits are set per organization and depend on your plan.</p>
+<h2 id="plans">Limits by plan</h2>
+<table class="data-table compact">
+  <thead><tr><th>Plan</th><th>Requests / minute</th><th>Tokens / minute</th><th>Monthly spend limit</th></tr></thead>
+  <tbody>
+    <tr><td>Pay as you go</td><td>600</td><td>400,000</td><td>None</td></tr>
+    <tr><td>Scale</td><td>6,000</td><td>4,000,000</td><td>None</td></tr>
+    <tr><td>Enterprise</td><td>Custom</td><td>Custom</td><td>Custom</td></tr>
+  </tbody>
+</table>
+<h2 id="spend">Spend</h2>
+<p>Keys don't have a spend limit. Usage is billed at the end of the month, however large. Watch the <a href="/dashboard/usage">Usage</a> page and the <code>usage</code> block in each response.</p>
+{{ callout("Per-key spend limits are on the roadmap. Until then, use separate keys per app so you can spot and revoke a runaway one.", "tip") }}
+<h2 id="handling">Handling 429s</h2>
+{{ code('import time, httpx\n\nfor attempt in range(5):\n    response = client.post("/chat", json=payload)\n    if response.status_code != 429:\n        break\n    time.sleep(2 ** attempt)') }}
+{% endblock %}

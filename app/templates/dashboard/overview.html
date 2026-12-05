@@ -1,0 +1,56 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Overview | DumbAI API{% endblock %}
+{% block crumbs %}<span>{{ account.name }}</span><span class="crumb-sep">/</span><strong>Overview</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Good afternoon, Dana</h1>
+    <p class="muted">Here's how Sample Labs is using DumbAI this month.</p>
+  </div>
+  <div class="head-actions"><a href="/dashboard/keys" class="button button-quiet">Create key</a><a href="/playground" class="button button-ink">Open playground</a></div>
+</div>
+<div class="stat-grid">
+  <a class="stat" href="/dashboard/usage"><span class="stat-label">Spend, 30 days</span><strong class="stat-value">${{ "{:,.2f}".format(usage.total_cost) }}</strong><span class="stat-delta {{ 'up' if usage.cost_change >= 0 else 'down' }}">{{ "%+.1f" | format(usage.cost_change) }}% vs prior 30 days</span></a>
+  <a class="stat" href="/dashboard/usage"><span class="stat-label">Requests</span><strong class="stat-value">{{ "{:,}".format(usage.total_requests) }}</strong><span class="stat-delta {{ 'up' if usage.requests_change >= 0 else 'down' }}">{{ "%+.1f" | format(usage.requests_change) }}%</span></a>
+  <a class="stat" href="/dashboard/conversations"><span class="stat-label">Conversations</span><strong class="stat-value">{{ conversations | length }}</strong><span class="stat-delta">in history</span></a>
+  <a class="stat" href="/dashboard/billing"><span class="stat-label">Credit balance</span><strong class="stat-value">$3.42</strong><span class="stat-delta">Card on file &middot; 4242</span></a>
+</div>
+<div class="overview-grid">
+  <div class="panel panel-pad">
+    <div class="panel-head"><h3>Daily spend</h3><a href="/dashboard/usage" class="link-arrow small">View usage &rarr;</a></div>
+    {% include "_usage_chart.html" %}
+  </div>
+  <div class="panel panel-pad checklist">
+    <h3>Get started</h3>
+    <p class="muted small">3 of 5 done</p>
+    <div class="credit-track"><i style="width: 60%"></i></div>
+    <ul>
+      <li class="done">Create an API key</li>
+      <li class="done">Send your first request</li>
+      <li class="done">Try a tool call</li>
+      <li><a href="/dashboard/team">Invite a teammate</a></li>
+      <li><a href="/docs/webhooks">Set up a usage webhook</a></li>
+    </ul>
+  </div>
+</div>
+<div class="overview-grid">
+  <div class="panel">
+    <div class="panel-head panel-pad-x"><h3>Recent conversations</h3><a href="/dashboard/conversations" class="link-arrow small">All conversations &rarr;</a></div>
+    <table class="data-table">
+      <tbody>
+        {% for conversation in conversations %}
+        <tr class="clickable"><td><a href="/dashboard/conversations/{{ conversation.id }}" class="mono small">{{ conversation.id }}</a></td><td class="truncate">{{ conversation.preview }}</td><td class="muted small">{{ conversation.created[:10] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="panel panel-pad">
+    <div class="panel-head"><h3>What's new</h3><a href="/changelog" class="link-arrow small">Changelog &rarr;</a></div>
+    <div class="news-list">
+      {% for entry_date, tag, heading, text in changelog %}
+      <a href="/changelog" class="news-item"><span class="pill pill-quiet">{{ tag }}</span><strong>{{ heading }}</strong><span class="muted small">{{ entry_date }}</span></a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

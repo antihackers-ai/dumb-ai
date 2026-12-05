@@ -1,0 +1,23 @@
+{% extends "docs_base.html" %}
+{% from "_snippets.html" import code, callout %}
+{% block doc %}
+<p class="kicker">Operate</p>
+<h1>Errors</h1>
+<p class="doc-lede">DumbAI uses standard HTTP status codes. Error bodies have a <code>detail</code> field with a human-readable message.</p>
+<h2 id="codes">Status codes</h2>
+<table class="data-table compact">
+  <thead><tr><th>Status</th><th>Meaning</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td><code>400</code></td><td>Unknown model or malformed body</td><td>Check the model ID and JSON.</td></tr>
+    <tr><td><code>401</code></td><td>Missing or invalid API key</td><td>Send <code>Authorization: Bearer &lt;key&gt;</code>.</td></tr>
+    <tr><td><code>404</code></td><td>Conversation not found</td><td>Check the ID.</td></tr>
+    <tr><td><code>422</code></td><td>A required field is missing</td><td>See the <code>detail</code> array for the field.</td></tr>
+    <tr><td><code>429</code></td><td>Too many requests</td><td>Back off and retry. See <a href="/docs/rate-limits">Rate limits</a>.</td></tr>
+    <tr><td><code>500</code></td><td>Something broke on our side</td><td>Retry with backoff. Check <a href="/status">status</a>.</td></tr>
+  </tbody>
+</table>
+<h2 id="shape">Error shape</h2>
+{{ code('{"detail": "Unknown model dumb-9."}', "400 Bad Request") }}
+<h2 id="retries">Retries</h2>
+<p>Retry <code>429</code> and <code>5xx</code> responses with exponential backoff, starting at one second. The SDKs do this for you.</p>
+{% endblock %}

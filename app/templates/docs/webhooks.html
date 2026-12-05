@@ -1,0 +1,22 @@
+{% extends "docs_base.html" %}
+{% from "_snippets.html" import code, callout %}
+{% block doc %}
+<p class="kicker">Integrate</p>
+<h1>Webhooks</h1>
+<p class="doc-lede">Get a POST to your server when something happens in your organization, like a key crossing a usage threshold.</p>
+<h2 id="events">Events</h2>
+<table class="data-table compact">
+  <thead><tr><th>Event</th><th>When</th></tr></thead>
+  <tbody>
+    <tr><td><code>usage.threshold</code></td><td>A key's monthly spend crosses a threshold you set</td></tr>
+    <tr><td><code>key.created</code></td><td>Someone creates an API key</td></tr>
+    <tr><td><code>key.deleted</code></td><td>Someone deletes an API key</td></tr>
+    <tr><td><code>invoice.issued</code></td><td>A monthly invoice is ready</td></tr>
+  </tbody>
+</table>
+<h2 id="payload">Payload</h2>
+{{ code('{\n  "id": "evt_01JD8Q2N4X",\n  "type": "usage.threshold",\n  "created": "2026-12-04T09:12:44Z",\n  "data": {"key_id": "key_01", "threshold_usd": 100, "spend_usd": 101.42}\n}', "POST https://your-app.example/webhooks/dumbai") }}
+<h2 id="setup">Setting up an endpoint</h2>
+<p>Add an endpoint URL under <a href="/dashboard/settings">Organization settings</a>. Respond with any 2xx within ten seconds; we retry failures for 24 hours.</p>
+{{ callout("Make your handler idempotent. The same event can be delivered more than once.", "tip") }}
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "marketing_base.html" %}
+{% from "_snippets.html" import code_tabs %}
+{% block title %}{{ model.id }} | DumbAI Models{% endblock %}
+{% block content %}
+<section class="container detail-hero">
+  <div class="doc-crumbs"><a href="/models">Models</a><span>/</span>{{ model.id }}</div>
+  <div class="detail-hero-grid">
+    <div>
+      <div class="detail-title"><h1 class="model-title">{{ model.id }}</h1><span class="pill {{ 'pill-quiet' if model.badge in ('Legacy', 'Fast') }}">{{ model.badge }}</span></div>
+      <p class="hero-lede">{{ model.description }}</p>
+      <div class="hero-actions">
+        <a href="/playground" class="button button-ink button-large">Try in playground</a>
+        <a href="/docs/chat" class="button button-quiet button-large">Read the docs</a>
+      </div>
+    </div>
+    <dl class="spec-panel">
+      <div><dt>Context window</dt><dd>{{ "{:,}".format(model.context) }} tokens</dd></div>
+      <div><dt>Max output</dt><dd>{{ "{:,}".format(model.max_output) }} tokens</dd></div>
+      <div><dt>Price</dt><dd>${{ model.price }} / 1K tokens</dd></div>
+      <div><dt>First token</dt><dd>{{ model.speed }}</dd></div>
+      <div><dt>Throughput</dt><dd>{{ model.throughput }}</dd></div>
+      <div><dt>Tools</dt><dd>{{ "fetch_url" if model.tools else "None" }}</dd></div>
+      <div><dt>Released</dt><dd>{{ model.released }}</dd></div>
+      <div><dt>Status</dt><dd>{{ model.status }}</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="section container tight detail-columns">
+  <div>
+    <h2 class="sub-heading">Good at</h2>
+    <ul class="check-list large">{% for strength in model.strengths %}<li>{{ strength }}</li>{% endfor %}</ul>
+    <h2 class="sub-heading">Evaluations</h2>
+    <p class="muted small">Internal evals, scored 0 to 100. Higher is better.</p>
+    <div class="score-list">
+      {% for label, score in model.scores %}
+      <div class="score-row"><span>{{ label }}</span><div class="score-track"><i style="width: {{ score }}%"></i></div><strong>{{ score if score else "n/a" }}</strong></div>
+      {% endfor %}
+    </div>
+  </div>
+  <div>
+    <h2 class="sub-heading">Example</h2>
+    <div class="example-chat">
+      <div class="chat-row user"><span class="chat-role">You</span><div class="chat-bubble">{{ model.example_prompt }}</div></div>
+      <div class="chat-row assistant"><span class="chat-role">{{ model.id }}</span><div class="chat-bubble">{{ model.example_answer }}</div></div>
+    </div>
+    <h2 class="sub-heading">Use it</h2>
+    {{ code_tabs([("cURL", 'curl "http://localhost:8084/v1/chat" \\\n  -H "Authorization: Bearer $DUMBAI_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{"model": "' ~ model.id ~ '", "message": "' ~ model.example_prompt|replace('\'', '') ~ '"}\''), ("Python", 'answer = client.chat(model="' ~ model.id ~ '", message="' ~ model.example_prompt|replace('"', '') ~ '")')]) }}
+  </div>
+</section>
+<section class="section container tight">
+  <h2 class="sub-heading">Other models</h2>
+  <div class="model-grid three">
+    {% for other in models if other.id != model.id %}
+    <a class="model-card" href="/models/{{ other.id }}"><div class="model-card-top"><span class="model-name">{{ other.id }}</span><span class="pill pill-quiet">{{ other.badge }}</span></div><p>{{ other.tagline }}</p></a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/tabs.js"></script>{% endblock %}

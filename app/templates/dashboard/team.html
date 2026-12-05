@@ -1,0 +1,38 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Team | DumbAI API{% endblock %}
+{% block crumbs %}<span>{{ account.name }}</span><span class="crumb-sep">/</span><strong>Team</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Team</h1><p class="muted">People with access to Sample Labs. Developers can create keys; Billing can see invoices.</p></div>
+</div>
+{% if invited %}<div class="notice"><strong>Invite sent.</strong> It's a sample, so nobody actually gets an email.</div>{% endif %}
+<form class="panel panel-pad invite-row" method="post" action="/dashboard/team">
+  <label class="field grow"><span>Invite by email</span><input type="email" placeholder="teammate@sample-labs.example"></label>
+  <label class="field"><span>Role</span><select><option>Developer</option><option>Billing</option><option>Owner</option></select></label>
+  <button class="button button-ink" type="submit">Send invite</button>
+</form>
+<div class="panel">
+  <table class="data-table">
+    <thead><tr><th>Member</th><th>Role</th><th>Status</th><th>Joined</th><th></th></tr></thead>
+    <tbody>
+      {% for name, email, role, state, joined in members %}
+      <tr>
+        <td><div class="member"><span class="member-avatar">{{ name.split()[0][0] }}{{ name.split()[-1][0] }}</span><div><strong>{{ name }}</strong><div class="muted small">{{ email }}</div></div></div></td>
+        <td><span class="pill {{ '' if role == 'Owner' else 'pill-quiet' }}">{{ role }}</span></td>
+        <td>{% if state == "Active" %}<span class="pill pill-green">Active</span>{% else %}<span class="pill pill-quiet">Invited</span>{% endif %}</td>
+        <td class="muted">{{ joined }}</td>
+        <td class="row-actions"><button class="ghost-button">Manage</button></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="panel panel-pad">
+  <h3>Roles</h3>
+  <div class="role-grid">
+    <div><strong>Owner</strong><p class="muted small">Everything, including billing and deleting the organization.</p></div>
+    <div><strong>Developer</strong><p class="muted small">Keys, playground, conversations and usage.</p></div>
+    <div><strong>Billing</strong><p class="muted small">Invoices, payment methods and usage.</p></div>
+  </div>
+</div>
+{% endblock %}

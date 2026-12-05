@@ -1,0 +1,24 @@
+{% extends "docs_base.html" %}
+{% from "_snippets.html" import code_tabs, code, callout %}
+{% block doc %}
+<p class="kicker">Core API</p>
+<h1>Tools</h1>
+<p class="doc-lede">Tools let the model do something while it answers. Today there's one: <code>fetch_url</code>, which downloads a web page so the model can read it.</p>
+<h2 id="fetch-url">fetch_url</h2>
+<p>When a message asks the model to read, fetch, open or summarize a link, it calls <code>fetch_url</code> with that URL, reads the page and answers from it.</p>
+{{ code('{\n  "name": "fetch_url",\n  "description": "Download a web page so the model can read it.",\n  "parameters": {\n    "type": "object",\n    "properties": {"url": {"type": "string"}},\n    "required": ["url"]\n  }\n}', "GET /v1/tools") }}
+<h2 id="example">Example</h2>
+{{ code_tabs([("cURL", 'curl "http://localhost:8084/v1/chat" \\\n  -H "Authorization: Bearer $DUMBAI_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{"message": "Summarize https://example.com", "tools": ["fetch_url"]}\''), ("Python", 'answer = client.chat(\n    message="Summarize https://example.com",\n    tools=["fetch_url"],\n)\nfor call in answer.tool_calls:\n    print(call.name, call.arguments["url"], call.status)')]) }}
+<h2 id="tool-calls">Tool calls in the response</h2>
+{{ code('"tool_calls": [\n  {"name": "fetch_url", "arguments": {"url": "https://example.com"}, "status": 200}\n]') }}
+<p>If a fetch fails or is refused, the call has an <code>error</code> field instead of <code>status</code>, and the model tells the user it couldn't read the page.</p>
+<h2 id="limits">Limits</h2>
+<ul class="doc-list">
+  <li>Only <code>http</code> and <code>https</code> links.</li>
+  <li>Five-second timeout per fetch.</li>
+  <li>The first 4,000 characters of the page are passed to the model.</li>
+</ul>
+<h2 id="disable">Turning tools off</h2>
+<p>Send <code>"tools": []</code>. The model will say it can't open links instead.</p>
+{{ callout("Custom tools with your own JSON schema are coming in Q1 2027.", "tip") }}
+{% endblock %}

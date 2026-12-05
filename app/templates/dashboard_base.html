@@ -1,5 +1,8 @@
 {% extends "base.html" %}
 {% block body_class %}app-body{% endblock %}
+{% macro nav_link(href, key, label, icon) -%}
+<a href="{{ href }}" class="{{ 'active' if active == key }}"><svg viewBox="0 0 16 16">{{ icon | safe }}</svg>{{ label }}</a>
+{%- endmacro %}
 {% block body %}
 <div class="app-shell">
   <aside class="sidebar">
@@ -10,27 +13,36 @@
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6l3-3 3 3M5 10l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <nav class="side-nav">
+      {{ nav_link("/dashboard", "overview", "Overview", '<path d="M2.5 7L8 2.5 13.5 7v6.5h-11z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>') }}
       <span class="side-label">Build</span>
-      <a href="/playground" class="{{ 'active' if active == 'playground' }}"><svg viewBox="0 0 16 16"><path d="M3 3.5h10v7H7l-3 2.5v-2.5H3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Playground</a>
-      <a href="/quickstart" class="{{ 'active' if active == 'quickstart' }}"><svg viewBox="0 0 16 16"><path d="M3 2.5h7l3 3v8H3z M10 2.5v3h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Quickstart</a>
-      <a href="/reference"><svg viewBox="0 0 16 16"><path d="M5.5 4L2 8l3.5 4M10.5 4L14 8l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>API reference</a>
+      {{ nav_link("/playground", "playground", "Playground", '<path d="M3 3.5h10v7H7l-3 2.5v-2.5H3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>') }}
+      {{ nav_link("/dashboard/conversations", "conversations", "Conversations", '<path d="M2.5 4h11M2.5 8h11M2.5 12h7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>') }}
+      {{ nav_link("/dashboard/keys", "keys", "API keys", '<circle cx="5.5" cy="10.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7.5 8.5L13 3M11 5l1.8 1.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>') }}
+      {{ nav_link("/docs", "docs", "Docs", '<path d="M3 2.5h7l3 3v8H3z M10 2.5v3h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>') }}
       <span class="side-label">Manage</span>
-      <a href="/dashboard/usage" class="{{ 'active' if active == 'usage' }}"><svg viewBox="0 0 16 16"><path d="M3 13V9M7 13V4M11 13V7M2 13.5h12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Usage</a>
-      <a href="/dashboard/keys" class="{{ 'active' if active == 'keys' }}"><svg viewBox="0 0 16 16"><circle cx="5.5" cy="10.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7.5 8.5L13 3M11 5l1.8 1.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>API keys</a>
-      <a href="/dashboard/usage#limits"><svg viewBox="0 0 16 16"><path d="M8 2.5l5 2v3.5c0 3-2.2 5-5 5.5-2.8-.5-5-2.5-5-5.5V4.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Limits</a>
+      {{ nav_link("/dashboard/usage", "usage", "Usage", '<path d="M3 13V9M7 13V4M11 13V7M2 13.5h12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>') }}
+      {{ nav_link("/dashboard/billing", "billing", "Billing", '<rect x="2" y="3.5" width="12" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 6.5h12" stroke="currentColor" stroke-width="1.3"/>') }}
+      {{ nav_link("/dashboard/team", "team", "Team", '<circle cx="6" cy="5.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 13c0-2.3 1.8-4 4-4s4 1.7 4 4M10.5 3.5a2.2 2.2 0 0 1 0 4.2M12 9.5c1.3.5 2 1.8 2 3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>') }}
+      {{ nav_link("/dashboard/settings", "settings", "Settings", '<circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6l1.4 1.4M11 11l1.4 1.4M3.6 12.4L5 11M11 5l1.4-1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>') }}
     </nav>
+    <div class="sidebar-credit">
+      <div class="credit-head"><span>Credit balance</span><strong>$3.42</strong></div>
+      <div class="credit-track"><i style="width: 68%"></i></div>
+      <a href="/dashboard/billing">Add credit &rarr;</a>
+    </div>
     <div class="sidebar-foot">
-      <div class="status-line"><span class="status-dot"></span>All systems normal</div>
+      <a href="/status" class="status-line"><span class="status-dot"></span>All systems normal</a>
       <a href="/" class="side-foot-link">dumbai.example</a>
     </div>
   </aside>
   <div class="app-main">
     <header class="app-header">
       <div class="crumbs">{% block crumbs %}{% endblock %}</div>
+      <label class="app-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><input placeholder="Search keys, chats, docs" aria-label="Search"><kbd>&#8984;K</kbd></label>
       <div class="app-header-actions">
-        <a href="/reference" class="header-link">Docs</a>
-        <a href="/playground" class="header-link">Playground</a>
-        <span class="avatar" title="{{ account.owner }}">D</span>
+        <a href="/changelog" class="header-link">What's new</a>
+        <a href="/docs" class="header-link">Docs</a>
+        <a href="/dashboard/profile" class="avatar" title="{{ account.owner }}">DR</a>
       </div>
     </header>
     <div class="app-content {% block content_class %}{% endblock %}">

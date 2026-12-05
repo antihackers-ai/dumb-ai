@@ -1,0 +1,21 @@
+<div class="chart">
+  <div class="chart-axis">
+    {% for step in range(4, -1, -1) %}<span>${{ '%g' | format(usage.scale_top * step / 4) }}</span>{% endfor %}
+  </div>
+  <div class="chart-plot">
+    <div class="chart-grid">{% for step in range(5) %}<i></i>{% endfor %}</div>
+    <div class="chart-bars{{ ' dense' if usage.days | length > 40 }}">
+      {% for day in usage.days %}
+      <div class="bar-slot" title="{{ day.date }}: ${{ '%.2f' | format(day.cost) }} &middot; {{ '{:,}'.format(day.requests) }} requests">
+        <div class="bar-stack" style="height: {{ (day.cost / usage.scale_top * 100) | round(2) }}%">
+          <div class="bar-segment mini" style="height: {{ (day.cost_mini / day.cost * 100) | round(1) if day.cost else 0 }}%"></div>
+          <div class="bar-segment full{{ ' today' if loop.last }}"></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="chart-labels">
+      {% for day in usage.days %}<span>{{ day.date[5:].replace('-', '/') if loop.index0 % usage.label_every == 0 else '' }}</span>{% endfor %}
+    </div>
+  </div>
+</div>

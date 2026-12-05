@@ -1,7 +1,8 @@
 import itertools
-import random
 import threading
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timezone
+
+from app.content import daily_usage
 
 ACCOUNTS = {
     "acct_sample": {"id": "acct_sample", "name": "Sample Labs", "owner": "dev@sample-labs.example", "plan": "Pay as you go"},
@@ -71,23 +72,7 @@ _seed_conversation(1006, "acct_sample", "key_01", "You answer support questions 
 ], "2026-12-03T19:48:12+00:00")
 
 
-def _seed_daily_usage() -> list[dict]:
-    generator = random.Random(7)
-    today = date(2026, 12, 4)
-    days = []
-    for offset in range(29, -1, -1):
-        day = today - timedelta(days=offset)
-        weekday_factor = 0.55 if day.weekday() >= 5 else 1.0
-        trend = 1 + (29 - offset) / 40
-        requests = int(generator.randint(1800, 2600) * weekday_factor * trend)
-        if offset == 6:
-            requests *= 4
-        tokens = requests * generator.randint(380, 520)
-        days.append({"date": day.isoformat(), "requests": requests, "tokens": tokens, "cost": round(tokens / 1000 * 0.004, 2)})
-    return days
-
-
-DAILY_USAGE = _seed_daily_usage()
+DAILY_USAGE = daily_usage(180)
 
 
 def find_key(api_key: str) -> dict | None:

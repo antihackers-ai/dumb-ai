@@ -1,0 +1,21 @@
+{% extends "marketing_base.html" %}
+{% block title %}Changelog | DumbAI API{% endblock %}
+{% block content %}
+<section class="container page-intro">
+  <span class="kicker">Changelog</span>
+  <h1>What's new.</h1>
+  <p>Every API, model and dashboard change, newest first. <a href="/blog" class="text-link">Read the blog</a> for the longer stories.</p>
+</section>
+<section class="container changelog">
+  {% for entry_date, tag, heading, text in entries %}
+  <article class="changelog-entry">
+    <time>{{ entry_date }}</time>
+    <div class="changelog-body">
+      <span class="pill {{ 'pill-quiet' if tag != 'Models' }}">{{ tag }}</span>
+      <h2>{{ heading }}</h2>
+      <p>{{ text }}</p>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

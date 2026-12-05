@@ -1,0 +1,42 @@
+{% extends "docs_base.html" %}
+{% from "_snippets.html" import code, callout %}
+{% block doc %}
+<p class="kicker">Get started</p>
+<h1>DumbAI documentation</h1>
+<p class="doc-lede">DumbAI is one HTTPS API for chat, text generation and tool calls. Send a message to <code>POST /v1/chat</code>, get an answer and a usage block back.</p>
+<div class="doc-cards">
+  <a href="/docs/quickstart" class="doc-card"><span class="doc-card-icon">01</span><strong>Quickstart</strong><span>Your first request in under a minute.</span></a>
+  <a href="/docs/chat" class="doc-card"><span class="doc-card-icon">02</span><strong>Chat</strong><span>System prompts, models and parameters.</span></a>
+  <a href="/docs/tools" class="doc-card"><span class="doc-card-icon">03</span><strong>Tools</strong><span>Let the model read web pages.</span></a>
+  <a href="/docs/streaming" class="doc-card"><span class="doc-card-icon">04</span><strong>Streaming</strong><span>Show answers as they're written.</span></a>
+  <a href="/docs/sdks" class="doc-card"><span class="doc-card-icon">05</span><strong>SDKs</strong><span>Python and JavaScript clients.</span></a>
+  <a href="/reference" class="doc-card"><span class="doc-card-icon">06</span><strong>API reference</strong><span>Every endpoint, generated from OpenAPI.</span></a>
+</div>
+<h2 id="concepts">Core concepts</h2>
+<table class="data-table compact">
+  <thead><tr><th>Concept</th><th>What it is</th></tr></thead>
+  <tbody>
+    <tr><td><strong>API key</strong></td><td>A bearer token tied to your organization. Bills are grouped by key.</td></tr>
+    <tr><td><strong>Model</strong></td><td>Which DumbAI model answers. <code>dumb-1</code> is the default.</td></tr>
+    <tr><td><strong>Conversation</strong></td><td>A thread of messages with an ID like <code>conv_1007</code>. Pass it back to keep context.</td></tr>
+    <tr><td><strong>Tool</strong></td><td>Something the model can call while answering. Today that's <code>fetch_url</code>.</td></tr>
+    <tr><td><strong>Usage</strong></td><td>Tokens and cost, returned with every response and totaled on the dashboard.</td></tr>
+  </tbody>
+</table>
+<h2 id="base-url">Base URL</h2>
+<p>All endpoints live under one base URL. Requests and responses are JSON.</p>
+{{ code("http://localhost:8084/v1") }}
+<h2 id="endpoints">Endpoints</h2>
+<table class="data-table compact">
+  <thead><tr><th>Method</th><th>Path</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><span class="method-badge post">POST</span></td><td><code>/v1/chat</code></td><td>Send a message, get an answer</td></tr>
+    <tr><td><span class="method-badge get">GET</span></td><td><code>/v1/conversations</code></td><td>List your conversations</td></tr>
+    <tr><td><span class="method-badge get">GET</span></td><td><code>/v1/conversations/{id}</code></td><td>Full history of a conversation</td></tr>
+    <tr><td><span class="method-badge get">GET</span></td><td><code>/v1/models</code></td><td>Available models and prices</td></tr>
+    <tr><td><span class="method-badge get">GET</span></td><td><code>/v1/tools</code></td><td>Tools the model can call</td></tr>
+    <tr><td><span class="method-badge get">GET</span></td><td><code>/v1/usage</code></td><td>Usage for the calling key</td></tr>
+  </tbody>
+</table>
+{{ callout("New accounts start with $5 in credit. You won't be charged until it runs out.", "tip") }}
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "marketing_base.html" %}
+{% from "_snippets.html" import logo %}
+{% block title %}Customers | DumbAI API{% endblock %}
+{% block content %}
+<section class="container page-intro">
+  <span class="kicker">Customers</span>
+  <h1>Teams that answer faster.</h1>
+  <p>Law firms, bakeries, schools and shipping companies use DumbAI to take the routine text off their plates.</p>
+</section>
+<section class="container">
+  <div class="logo-wall">{% for name in logo_wall %}<div>{{ logo(name, loop.index0) }}</div>{% endfor %}</div>
+</section>
+<section class="section container tight">
+  {% set featured = customers[0] %}
+  <a class="story-feature" href="/customers/{{ featured.slug }}">
+    <img src="/static/images/photos/{{ featured.photo }}.jpg" alt="" loading="lazy">
+    <div class="story-feature-body">
+      {{ logo(featured.name, 0) }}
+      <blockquote>&ldquo;{{ featured.quote }}&rdquo;</blockquote>
+      <cite>{{ featured.person }}, {{ featured.role }}</cite>
+      <div class="story-metrics">{% for value, label in featured.metrics %}<div><strong>{{ value }}</strong><span>{{ label }}</span></div>{% endfor %}</div>
+      <span class="link-arrow">Read the story &rarr;</span>
+    </div>
+  </a>
+  <div class="filter-row"><button class="chip active">All</button>{% for customer in customers %}<button class="chip">{{ customer.industry }}</button>{% endfor %}</div>
+  <div class="story-grid">
+    {% for customer in customers[1:] %}
+    <a class="story-card" href="/customers/{{ customer.slug }}">
+      <img src="/static/images/photos/{{ customer.photo }}.jpg" alt="" loading="lazy">
+      <span class="story-industry">{{ customer.industry }} &middot; {{ customer.size }}</span>
+      <h3>{{ customer.headline }}</h3>
+      <span class="story-company">{{ customer.name }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

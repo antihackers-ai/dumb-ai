@@ -1,0 +1,57 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Usage | DumbAI API{% endblock %}
+{% block crumbs %}<span>{{ account.name }}</span><span class="crumb-sep">/</span><strong>Usage</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Usage</h1>
+    <p class="muted">{{ usage.days[0].date }} to {{ usage.days[-1].date }} &middot; all keys &middot; today updates live</p>
+  </div>
+  <div class="head-actions">
+    <nav class="segmented" aria-label="Range">
+      {% for range_name in ["7d", "30d", "90d"] %}<a href="/dashboard/usage?range={{ range_name }}" class="{{ 'active' if usage.range_name == range_name }}">{{ range_name }}</a>{% endfor %}
+    </nav>
+    <button class="button button-quiet" type="button">Export CSV</button>
+  </div>
+</div>
+<div class="stat-grid">
+  <div class="stat"><span class="stat-label">Spend</span><strong class="stat-value">${{ "{:,.2f}".format(usage.total_cost) }}</strong><span class="stat-delta {{ 'up' if usage.cost_change >= 0 else 'down' }}">{{ "%+.1f" | format(usage.cost_change) }}% vs previous {{ usage.range_name }}</span></div>
+  <div class="stat"><span class="stat-label">Requests</span><strong class="stat-value">{{ "{:,}".format(usage.total_requests) }}</strong><span class="stat-delta {{ 'up' if usage.requests_change >= 0 else 'down' }}">{{ "%+.1f" | format(usage.requests_change) }}%</span></div>
+  <div class="stat"><span class="stat-label">Tokens</span><strong class="stat-value">{{ "{:,.1f}".format(usage.total_tokens / 1000000) }}M</strong><span class="stat-delta {{ 'up' if usage.tokens_change >= 0 else 'down' }}">{{ "%+.1f" | format(usage.tokens_change) }}%</span></div>
+  <div class="stat" id="limits"><span class="stat-label">Monthly spend limit</span><strong class="stat-value">None</strong><span class="stat-delta">Keys run until you delete them</span></div>
+</div>
+<div class="panel panel-pad">
+  <div class="panel-head"><h3>Daily spend</h3><span class="legend"><i class="legend-full"></i>dumb-1<i class="legend-mini"></i>dumb-1-mini</span></div>
+  {% include "_usage_chart.html" %}
+</div>
+<div class="overview-grid even">
+  <div class="panel">
+    <div class="panel-head panel-pad-x"><h3>By model</h3></div>
+    <table class="data-table">
+      <thead><tr><th>Model</th><th>Spend</th><th>Share</th></tr></thead>
+      <tbody>
+        {% for model_id, cost in [("dumb-1", usage.cost_full), ("dumb-1-mini", usage.cost_mini)] %}
+        <tr><td><span class="key-chip mono">{{ model_id }}</span></td><td class="mono">${{ "{:,.2f}".format(cost) }}</td><td><div class="share"><div class="score-track"><i style="width: {{ (cost / usage.total_cost * 100) | round(1) }}%"></i></div><span class="mono small">{{ (cost / usage.total_cost * 100) | round(1) }}%</span></div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="panel">
+    <div class="panel-head panel-pad-x"><h3>By key</h3><span class="muted small">Live counters since the server started</span></div>
+    <table class="data-table">
+      <thead><tr><th>Key</th><th>Requests</th><th>Tokens</th><th>Spend</th><th>Limit</th></tr></thead>
+      <tbody>
+        {% for key in usage["keys"] %}
+        <tr>
+          <td><strong>{{ key.name }}</strong><div class="muted mono small">{{ key.masked }}</div></td>
+          <td class="mono">{{ "{:,}".format(key.usage.requests) }}</td>
+          <td class="mono">{{ "{:,}".format(key.usage.prompt_tokens + key.usage.completion_tokens) }}</td>
+          <td class="mono">${{ "%.4f" | format(key.usage.cost) }}</td>
+          <td><span class="pill pill-quiet">No limit</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

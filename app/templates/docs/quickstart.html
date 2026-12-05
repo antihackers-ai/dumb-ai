@@ -1,0 +1,39 @@
+{% extends "docs_base.html" %}
+{% from "_snippets.html" import curl_snippet, python_snippet, javascript_snippet, code_tabs, code, callout %}
+{% block doc %}
+<p class="kicker">Get started</p>
+<h1>Quickstart</h1>
+<p class="doc-lede">Send your first chat request in under a minute. Everything goes through one endpoint, <code>POST /v1/chat</code>, with a bearer key.</p>
+<h2 id="key"><span class="step">1</span>Get an API key</h2>
+<p>Create a key on the <a href="/dashboard/keys">API keys</a> page. Keys start with <code>dai_live_</code> for production and <code>dai_test_</code> for development. Your playground key is filled in below.</p>
+<h2 id="install"><span class="step">2</span>Install an SDK (optional)</h2>
+{{ code_tabs([("Python", "pip install dumbai"), ("JavaScript", "npm install @dumbai/sdk"), ("cURL", "# Nothing to install")]) }}
+<h2 id="request"><span class="step">3</span>Send a message</h2>
+{{ code_tabs([("cURL", curl_snippet(demo_key)), ("Python", python_snippet(demo_key)), ("JavaScript", javascript_snippet(demo_key))]) }}
+<h2 id="response"><span class="step">4</span>Read the reply</h2>
+<p>Every response carries the answer, any tool calls the model made, and what the request cost.</p>
+{{ code('{
+  "id": "msg_4f2a91c07be3d815",
+  "conversation_id": "conv_1007",
+  "model": "dumb-1",
+  "message": {
+    "role": "assistant",
+    "content": "Grounds for Celebration. Coffee that shows up when you do."
+  },
+  "tool_calls": [],
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 143,
+    "completion_tokens": 31,
+    "total_tokens": 174,
+    "cost_usd": 0.000696
+  }
+}', "200 OK · application/json") }}
+<h2 id="next">Next steps</h2>
+<div class="doc-cards two">
+  <a href="/docs/chat" class="doc-card"><strong>Chat</strong><span>System prompts and parameters</span></a>
+  <a href="/docs/conversations" class="doc-card"><strong>Conversations</strong><span>Keep context across turns</span></a>
+  <a href="/docs/tools" class="doc-card"><strong>Tools</strong><span>Let the model read a link</span></a>
+  <a href="/playground" class="doc-card"><strong>Playground</strong><span>Try prompts in the browser</span></a>
+</div>
+{% endblock %}

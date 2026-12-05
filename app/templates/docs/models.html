@@ -1,0 +1,26 @@
+{% extends "docs_base.html" %}
+{% from "_snippets.html" import code, callout %}
+{% block doc %}
+<p class="kicker">Get started</p>
+<h1>Models</h1>
+<p class="doc-lede">Pick a model with the <code>model</code> field. Prices are per 1,000 tokens, prompt and completion combined.</p>
+<h2 id="catalog">Catalog</h2>
+<table class="data-table compact">
+  <thead><tr><th>Model</th><th>Context</th><th>Max output</th><th>Price / 1K</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for model in models %}
+    <tr><td><a href="/models/{{ model.id }}"><code>{{ model.id }}</code></a></td><td>{{ "{:,}".format(model.context) }}</td><td>{{ "{:,}".format(model.max_output) }}</td><td>${{ model.price }}</td><td><span class="pill {{ 'pill-quiet' if model.status != 'Preview' }}">{{ model.status }}</span></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2 id="choosing">Choosing a model</h2>
+<ul class="doc-list">
+  <li><strong>dumb-1</strong> for most chat and writing.</li>
+  <li><strong>dumb-1-mini</strong> for tagging, routing and short replies at volume.</li>
+  <li><strong>dumb-1-long</strong> when the answer is buried in a long document.</li>
+</ul>
+<h2 id="listing">Listing models</h2>
+{{ code('curl "http://localhost:8084/v1/models" -H "Authorization: Bearer $DUMBAI_API_KEY"') }}
+<h2 id="deprecations">Deprecations</h2>
+{{ callout("dumb-0 retires on March 31, 2027. Requests after that date return 400. Move to dumb-1-mini.") }}
+{% endblock %}

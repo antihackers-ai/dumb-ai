@@ -1,0 +1,55 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Billing | DumbAI API{% endblock %}
+{% block crumbs %}<span>{{ account.name }}</span><span class="crumb-sep">/</span><strong>Billing</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Billing</h1><p class="muted">Plan, payment method and invoices for Sample Labs.</p></div>
+  <a href="/pricing" class="button button-quiet">Compare plans</a>
+</div>
+<div class="billing-grid">
+  <div class="panel panel-pad plan-card">
+    <span class="stat-label">Current plan</span>
+    <h2>Pay as you go</h2>
+    <p class="muted">List price per token, up to 10 keys, 7-day history.</p>
+    <div class="plan-actions"><a href="/pricing" class="button button-ink">Upgrade to Scale</a><span class="muted small">20% off tokens, unlimited keys</span></div>
+  </div>
+  <div class="panel panel-pad">
+    <span class="stat-label">Credit balance</span>
+    <h2 class="balance">$3.42</h2>
+    <div class="credit-track"><i style="width: 68%"></i></div>
+    <p class="muted small">Promotional credit, expires Sep 14, 2027</p>
+    <button class="button button-quiet" type="button">Add credit</button>
+  </div>
+  <div class="panel panel-pad">
+    <span class="stat-label">This month so far</span>
+    <h2 class="balance">${{ "{:,.2f}".format(usage.days[-4:] | sum(attribute="cost")) }}</h2>
+    <p class="muted small">Billed Jan 1, 2027 &middot; No spend limit set</p>
+    <a href="/dashboard/usage" class="link-arrow small">View usage &rarr;</a>
+  </div>
+</div>
+<div class="overview-grid">
+  <div class="panel">
+    <div class="panel-head panel-pad-x"><h3>Invoices</h3><button class="ghost-button">Download all</button></div>
+    <table class="data-table">
+      <thead><tr><th>Invoice</th><th>Date</th><th>Period</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        {% for number, issued, period, amount, state in invoices %}
+        <tr><td class="mono">{{ number }}</td><td>{{ issued }}</td><td class="muted">{{ period }}</td><td class="mono">${{ "%.2f" | format(amount) }}</td><td><span class="pill pill-green">{{ state }}</span></td><td class="row-actions"><button class="ghost-button">PDF</button></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="panel panel-pad">
+    <h3>Payment method</h3>
+    <div class="card-on-file"><span class="card-brand">CARD</span><div><strong>Test card ending 4242</strong><span class="muted small">Expires 12/29</span></div></div>
+    <button class="button button-quiet" type="button">Update card</button>
+    <h3 class="spaced">Billing details</h3>
+    <dl class="meta-list">
+      <div><dt>Billing email</dt><dd>billing@sample-labs.example</dd></div>
+      <div><dt>Company</dt><dd>Sample Labs Inc.</dd></div>
+      <div><dt>Address</dt><dd>100 Example Street, San Francisco, CA</dd></div>
+      <div><dt>Tax ID</dt><dd>Not set</dd></div>
+    </dl>
+  </div>
+</div>
+{% endblock %}

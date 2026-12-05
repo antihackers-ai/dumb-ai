@@ -1,0 +1,62 @@
+{% extends "marketing_base.html" %}
+{% from "_snippets.html" import section_head %}
+{% block title %}Pricing | DumbAI API{% endblock %}
+{% block content %}
+<section class="container page-intro center">
+  <span class="kicker">Pricing</span>
+  <h1>Pay for tokens. Nothing else.</h1>
+  <p>No seats, no minimums. Every account starts with $5 in credit.</p>
+</section>
+<section class="container">
+  <div class="pricing-grid">
+    {% for plan in plans %}
+    <article class="price-card{{ ' featured' if plan.featured }}">
+      {% if plan.featured %}<span class="pill price-flag">Most popular</span>{% endif %}
+      <h3>{{ plan.name }}</h3>
+      <p class="price"><strong>{{ plan.price }}</strong> {{ plan.unit }}</p>
+      <p class="price-note">{{ plan.note }}</p>
+      <ul class="check-list">{% for feature in plan.features %}<li>{{ feature }}</li>{% endfor %}</ul>
+      <a href="{{ plan.href }}" class="button {{ 'button-ink' if plan.featured else 'button-quiet' }} button-block">{{ plan.cta }}</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+<section class="section container">
+  {{ section_head("Token prices", "Per model, per 1,000 tokens.", "Prompt and completion tokens are billed at the same rate. Scale plans get 20% off.") }}
+  <table class="data-table bordered-table">
+    <thead><tr><th>Model</th><th>Context</th><th>Pay as you go</th><th>Scale</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for model in models %}
+      <tr><td><a href="/models/{{ model.id }}" class="model-name small">{{ model.id }}</a></td><td>{{ (model.context // 1024) }}K</td><td>${{ model.price }}</td><td>${{ "%.4f" | format(model.price * 0.8) }}</td><td>{{ model.status }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+<section class="section container">
+  {{ section_head("Compare plans", "Every feature, side by side.") }}
+  <table class="compare-table plans">
+    <thead><tr><th></th>{% for plan in plans %}<th>{{ plan.name }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for label, values in comparison %}
+        {% if values is none %}
+        <tr class="group-row"><th colspan="4">{{ label }}</th></tr>
+        {% else %}
+        <tr><th>{{ label }}</th>{% for value in values %}<td>{% if value is sameas true %}<span class="yes">&#10003;</span>{% elif value is sameas false %}<span class="no">&mdash;</span>{% else %}{{ value }}{% endif %}</td>{% endfor %}</tr>
+        {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+<section class="section container faq-section">
+  <div>
+    <span class="kicker">FAQ</span>
+    <h2 class="faq-title">Questions, answered.</h2>
+    <p class="muted">Still curious? <a href="/contact" class="text-link">Talk to sales</a>.</p>
+  </div>
+  <div class="faq-list">
+    {% for question, answer in faq %}
+    <details{{ ' open' if loop.first }}><summary>{{ question }}</summary><p>{{ answer }}</p></details>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

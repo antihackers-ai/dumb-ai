@@ -1,0 +1,19 @@
+{% extends "docs_base.html" %}
+{% from "_snippets.html" import code_tabs, code, callout %}
+{% block doc %}
+<p class="kicker">Core API</p>
+<h1>Streaming</h1>
+<p class="doc-lede">Set <code>"stream": true</code> and the answer arrives as server-sent events, word by word, so your UI can show it as it's written.</p>
+<h2 id="request">Request</h2>
+{{ code_tabs([("cURL", 'curl -N "http://localhost:8084/v1/chat" \\\n  -H "Authorization: Bearer $DUMBAI_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{"message": "Write a haiku about deploys", "stream": true}\''), ("JavaScript", 'const response = await fetch("http://localhost:8084/v1/chat", {\n  method: "POST",\n  headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },\n  body: JSON.stringify({ message: "Write a haiku about deploys", stream: true }),\n});\nconst reader = response.body.getReader();\nconst decoder = new TextDecoder();\nfor (;;) {\n  const { value, done } = await reader.read();\n  if (done) break;\n  console.log(decoder.decode(value));\n}')]) }}
+<h2 id="events">Events</h2>
+<table class="data-table compact">
+  <thead><tr><th>Event</th><th>Data</th></tr></thead>
+  <tbody>
+    <tr><td><code>delta</code></td><td><code>{"content": "next words "}</code></td></tr>
+    <tr><td><code>done</code></td><td>The full response object, including <code>usage</code>.</td></tr>
+  </tbody>
+</table>
+{{ code('event: delta\ndata: {"content": "Green "}\n\nevent: delta\ndata: {"content": "checks "}\n\nevent: done\ndata: {"id": "msg_9c1e...", "usage": {"total_tokens": 152}}', "text/event-stream") }}
+{{ callout("Tool calls run before the first delta is sent, so a streamed answer that fetches a page starts a little later.") }}
+{% endblock %}

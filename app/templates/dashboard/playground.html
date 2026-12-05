@@ -6,7 +6,7 @@
 <section class="playground-settings">
   <label class="field">
     <span>Model</span>
-    <select id="model"><option value="dumb-1">dumb-1</option><option value="dumb-1-mini">dumb-1-mini</option></select>
+    <select id="model">{% for model in models %}<option value="{{ model.id }}">{{ model.id }} &middot; {{ (model.context // 1024) }}K &middot; ${{ model.price }}/1K</option>{% endfor %}</select>
   </label>
   <label class="field">
     <span>System prompt</span>

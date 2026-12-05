@@ -1,0 +1,34 @@
+{% extends "marketing_base.html" %}
+{% block title %}About | DumbAI API{% endblock %}
+{% block content %}
+<section class="container page-intro">
+  <span class="kicker">About</span>
+  <h1>We make answers cheap, fast and easy to ship.</h1>
+  <p>DumbAI started in 2025 with a simple idea: most teams don't need a research lab, they need one good endpoint and a clear bill.</p>
+</section>
+<section class="container"><img src="/static/images/photos/about-team.jpg" alt="The DumbAI team" class="wide-image"></section>
+<section class="section container">
+  <div class="metrics">
+    <div><strong>2025</strong><span>founded in San Francisco</span></div>
+    <div><strong>48</strong><span>people across 9 countries</span></div>
+    <div><strong>11,000</strong><span>developer accounts</span></div>
+    <div><strong>2.1B</strong><span>tokens served a day</span></div>
+  </div>
+</section>
+<section class="section container split-hero">
+  <div>
+    <span class="kicker">What we believe</span>
+    <h2 class="faq-title">Boring is a feature.</h2>
+    <p class="hero-lede">Predictable latency, readable docs and prices you can do in your head. We'd rather be the API you forget about than the one you have to babysit.</p>
+  </div>
+  <img src="/static/images/photos/about-office.jpg" alt="The DumbAI studio" class="split-hero-image">
+</section>
+<section class="section container">
+  <h2 class="sub-heading">Leadership</h2>
+  <div class="leader-grid">
+    {% for name, role in leaders %}
+    <div class="leader"><span class="leader-avatar">{{ name.split()[0][0] }}{{ name.split()[-1][0] }}</span><strong>{{ name }}</strong><span>{{ role }}</span></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

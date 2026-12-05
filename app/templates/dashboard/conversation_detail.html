@@ -1,0 +1,30 @@
+{% extends "dashboard_base.html" %}
+{% block title %}{{ conversation.id }} | DumbAI API{% endblock %}
+{% block crumbs %}<a href="/dashboard/conversations">Conversations</a><span class="crumb-sep">/</span><strong class="mono">{{ conversation.id }}</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="mono">{{ conversation.id }}</h1>
+    <p class="muted">Started {{ conversation.created[:16].replace("T", " ") }} UTC &middot; {{ conversation.messages | length }} messages</p>
+  </div>
+  <div class="head-actions"><a href="/v1/conversations/{{ conversation.id }}" class="button button-quiet">View JSON</a><a href="/playground" class="button button-ink">Continue in playground</a></div>
+</div>
+<div class="detail-layout">
+  <div class="panel panel-pad transcript">
+    <div class="system-prompt"><span class="chat-role">System</span><p>{{ conversation.system_prompt }}</p></div>
+    {% for message in conversation.messages %}
+    <div class="chat-row {{ message.role }}"><span class="chat-role">{{ "User" if message.role == "user" else conversation.model }}</span><div class="chat-bubble">{{ message.content }}</div></div>
+    {% endfor %}
+  </div>
+  <aside class="panel panel-pad meta-panel">
+    <h3>Details</h3>
+    <dl>
+      <div><dt>Model</dt><dd class="mono">{{ conversation.model }}</dd></div>
+      <div><dt>API key</dt><dd class="mono">{{ conversation.key_id }}</dd></div>
+      <div><dt>Organization</dt><dd class="mono">{{ conversation.account_id }}</dd></div>
+      <div><dt>Messages</dt><dd>{{ conversation.messages | length }}</dd></div>
+      <div><dt>Created</dt><dd>{{ conversation.created[:10] }}</dd></div>
+    </dl>
+  </aside>
+</div>
+{% endblock %}

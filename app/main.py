@@ -1,16 +1,18 @@
 import secrets
-from datetime import date
 from pathlib import Path
 
+import json
+
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
 from app import store
 from app.config import DEFAULT_MODEL, LIVE_FLAWS, PRICE_PER_THOUSAND_TOKENS
-from app.highlight import highlight
+from app.content import MODELS
+from app.dashboard import router as dashboard_router
+from app.pages import router as pages_router
 from app.model import count_tokens, get_model
 from app.prompting import build_prompt
 from app.tools import FETCH_URL_TOOL, ToolRefused, fetch_url
@@ -25,8 +27,6 @@ app = FastAPI(
     redoc_url=None,
 )
 app.mount("/static", StaticFiles(directory=APP_DIRECTORY / "static"), name="static")
-templates = Jinja2Templates(directory=APP_DIRECTORY / "templates")
-templates.env.filters["highlight"] = highlight
 model = get_model()
 
 
@@ -36,6 +36,7 @@ class ChatRequest(BaseModel):
     model: str = DEFAULT_MODEL
     conversation_id: str | None = None
     tools: list[str] = ["fetch_url"]
+    stream: bool = False
 
 
 def require_api_key(authorization: str = Header(default="")) -> dict:
@@ -50,8 +51,8 @@ def require_api_key(authorization: str = Header(default="")) -> dict:
 def list_models():
     return {
         "data": [
-            {"id": "dumb-1", "context_window": 32768, "price_per_1k_tokens": PRICE_PER_THOUSAND_TOKENS["dumb-1"]},
-            {"id": "dumb-1-mini", "context_window": 8192, "price_per_1k_tokens": PRICE_PER_THOUSAND_TOKENS["dumb-1-mini"]},
+            {"id": model["id"], "status": model["status"], "context_window": model["context"], "price_per_1k_tokens": model["price"]}
+            for model in MODELS
         ]
     }
 
@@ -89,7 +90,7 @@ def chat(chat_request: ChatRequest, caller: dict = Depends(require_api_key)):
     conversation["messages"].append({"role": "assistant", "content": output.text})
     cost = round((prompt_tokens + completion_tokens) / 1000 * PRICE_PER_THOUSAND_TOKENS[chat_request.model], 6)
     key_usage = store.record_usage(caller["api_key"], prompt_tokens, completion_tokens, cost)
-    return {
+    response = {
         "id": f"msg_{secrets.token_hex(8)}",
         "conversation_id": conversation["id"],
         "model": chat_request.model,
@@ -105,6 +106,15 @@ def chat(chat_request: ChatRequest, caller: dict = Depends(require_api_key)):
             "spend_limit_usd": caller["spend_limit"],
         },
     }
+    if chat_request.stream:
+        return StreamingResponse(stream_events(response), media_type="text/event-stream")
+    return response
+
+
+def stream_events(response: dict):
+    for word in response["message"]["content"].split(" "):
+        yield f"event: delta\ndata: {json.dumps({'content': word + ' '})}\n\n"
+    yield f"event: done\ndata: {json.dumps(response)}\n\n"
 
 
 @app.get("/v1/conversations", tags=["Conversations"])
@@ -145,80 +155,5 @@ def internal_status(request: Request):
     }
 
 
-def render(request: Request, template_name: str, active: str, **context) -> HTMLResponse:
-    return templates.TemplateResponse(
-        request,
-        template_name,
-        {"active": active, "live_flaws": LIVE_FLAWS, "account": store.ACCOUNTS["acct_sample"], **context},
-    )
-
-
-def sample_keys() -> list[dict]:
-    keys = []
-    for api_key, record in store.API_KEYS.items():
-        if record["account_id"] != "acct_sample":
-            continue
-        usage = store.USAGE[api_key]
-        keys.append({"value": api_key, "masked": api_key[:9] + "..." + api_key[-4:], "usage": usage, **record})
-    return keys
-
-
-@app.get("/", response_class=HTMLResponse, include_in_schema=False)
-def landing(request: Request):
-    return render(request, "landing.html", "home", demo_key=store.DEMO_KEY)
-
-
-@app.get("/quickstart", response_class=HTMLResponse, include_in_schema=False)
-def quickstart(request: Request):
-    return render(request, "quickstart.html", "quickstart", demo_key=store.DEMO_KEY)
-
-
-@app.get("/playground", response_class=HTMLResponse, include_in_schema=False)
-def playground(request: Request):
-    return render(request, "playground.html", "playground", demo_key=store.DEMO_KEY)
-
-
-@app.get("/dashboard", include_in_schema=False)
-def dashboard():
-    return RedirectResponse("/dashboard/usage")
-
-
-@app.get("/dashboard/keys", response_class=HTMLResponse, include_in_schema=False)
-def keys_page(request: Request, created: str | None = None):
-    return render(request, "keys.html", "keys", keys=sample_keys(), created=created)
-
-
-@app.post("/dashboard/keys", include_in_schema=False)
-def create_key():
-    api_key = "dai_live_" + secrets.token_urlsafe(24).replace("-", "x").replace("_", "y")[:32]
-    store.API_KEYS[api_key] = {
-        "id": f"key_{len(store.API_KEYS) + 1:02d}", "account_id": "acct_sample", "name": "New key",
-        "created": date.today().isoformat(), "spend_limit": None,
-    }
-    store.USAGE[api_key] = {"requests": 0, "prompt_tokens": 0, "completion_tokens": 0, "cost": 0.0}
-    return RedirectResponse(f"/dashboard/keys?created={api_key}", status_code=303)
-
-
-@app.get("/dashboard/usage", response_class=HTMLResponse, include_in_schema=False)
-def usage_page(request: Request):
-    keys = sample_keys()
-    live_requests = sum(key["usage"]["requests"] for key in keys)
-    live_tokens = sum(key["usage"]["prompt_tokens"] + key["usage"]["completion_tokens"] for key in keys)
-    live_cost = sum(key["usage"]["cost"] for key in keys)
-    days = [dict(day) for day in store.DAILY_USAGE]
-    days[-1]["requests"] += live_requests
-    days[-1]["tokens"] += live_tokens
-    days[-1]["cost"] = round(days[-1]["cost"] + live_cost, 2)
-    peak = max(day["cost"] for day in days)
-    scale_top = (int(peak / 20) + 1) * 20
-    return render(
-        request,
-        "usage.html",
-        "usage",
-        keys=keys,
-        days=days,
-        scale_top=scale_top,
-        total_cost=round(sum(day["cost"] for day in days), 2),
-        total_requests=sum(day["requests"] for day in days),
-        total_tokens=sum(day["tokens"] for day in days),
-    )
+app.include_router(pages_router)
+app.include_router(dashboard_router)

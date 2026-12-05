@@ -1,0 +1,46 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Organization settings | DumbAI API{% endblock %}
+{% block crumbs %}<span>{{ account.name }}</span><span class="crumb-sep">/</span><strong>Settings</strong>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Settings</h1><p class="muted">Organization-wide settings for Sample Labs.</p></div></div>
+<nav class="tabs-nav"><a href="/dashboard/settings" class="active">Organization</a><a href="/dashboard/profile">Your profile</a><a href="/dashboard/team">Members</a><a href="/dashboard/billing">Billing</a></nav>
+{% if saved %}<div class="notice"><strong>Saved.</strong> Settings updated.</div>{% endif %}
+<form method="post" action="/dashboard/settings">
+  <section class="settings-section">
+    <div class="settings-copy"><h3>General</h3><p class="muted small">How your organization appears in the dashboard and on invoices.</p></div>
+    <div class="panel panel-pad form-grid">
+      <label class="field full"><span>Organization name</span><input type="text" value="Sample Labs"></label>
+      <label class="field"><span>Organization ID</span><input type="text" value="acct_sample" readonly class="mono"></label>
+      <label class="field"><span>Region</span><select><option>United States</option><option>European Union</option></select></label>
+    </div>
+  </section>
+  <section class="settings-section">
+    <div class="settings-copy"><h3>Defaults</h3><p class="muted small">Used when a request doesn't say otherwise.</p></div>
+    <div class="panel panel-pad form-grid">
+      <label class="field"><span>Default model</span><select>{% for model in models %}<option{{ ' selected' if model.id == 'dumb-1' }}>{{ model.id }}</option>{% endfor %}</select></label>
+      <label class="field"><span>Conversation history</span><select><option>7 days</option><option disabled>90 days (Scale)</option></select></label>
+      <div class="field full"><span>Tools enabled by default</span><label class="toggle"><input type="checkbox" checked><i></i><span class="mono">fetch_url</span></label></div>
+    </div>
+  </section>
+  <section class="settings-section">
+    <div class="settings-copy"><h3>Spend</h3><p class="muted small">Limits for the whole organization.</p></div>
+    <div class="panel panel-pad form-grid">
+      <label class="field"><span>Monthly spend limit</span><input type="text" placeholder="No limit" disabled></label>
+      <label class="field"><span>Email alert at</span><input type="text" value="$100"></label>
+      <p class="muted small full">Hard spend limits are coming soon. Alerts only send an email; requests keep working.</p>
+    </div>
+  </section>
+  <section class="settings-section">
+    <div class="settings-copy"><h3>Webhooks</h3><p class="muted small">Where we send usage and key events.</p></div>
+    <div class="panel panel-pad form-grid">
+      <label class="field full"><span>Endpoint URL</span><input type="url" value="https://hooks.sample-labs.example/dumbai"></label>
+      <div class="field full"><span>Events</span><div class="chip-row"><span class="chip active">usage.threshold</span><span class="chip active">key.created</span><span class="chip">key.deleted</span><span class="chip">invoice.issued</span></div></div>
+    </div>
+  </section>
+  <div class="settings-actions"><button class="button button-ink" type="submit">Save changes</button></div>
+  <section class="settings-section">
+    <div class="settings-copy"><h3>Danger zone</h3><p class="muted small">Can't be undone.</p></div>
+    <div class="panel panel-pad danger"><div><strong>Delete organization</strong><p class="muted small">Deletes every key, conversation and invoice.</p></div><button class="button button-danger" type="button">Delete Sample Labs</button></div>
+  </section>
+</form>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block body_class %}docs-body{% endblock %}
+{% block title %}{{ title }} | DumbAI Docs{% endblock %}
+{% block body %}
+<header class="docs-header">
+  <div class="docs-header-row">
+    {% include "_wordmark.html" %}<span class="docs-label">Docs</span>
+    <label class="docs-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><input placeholder="Search docs" aria-label="Search docs"><kbd>/</kbd></label>
+    <nav class="docs-top-links">
+      <a href="/docs/overview" class="current">Guides</a>
+      <a href="/reference">API reference</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/status">Status</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="/playground" class="nav-signin">Playground</a>
+      <a href="/dashboard" class="button button-ink">Dashboard</a>
+    </div>
+  </div>
+</header>
+<div class="docs-shell">
+  <aside class="docs-sidebar">
+    {% for group, pages in docs_nav %}
+    <div class="docs-group">
+      <span class="side-label">{{ group }}</span>
+      {% for page_slug, page_title in pages %}
+      <a href="/docs/{{ page_slug }}" class="{{ 'active' if page_slug == slug }}">{{ page_title }}</a>
+      {% endfor %}
+    </div>
+    {% endfor %}
+    <div class="docs-group">
+      <span class="side-label">Reference</span>
+      <a href="/reference">API reference</a>
+      <a href="/openapi.json">OpenAPI spec</a>
+    </div>
+  </aside>
+  <article class="doc" id="doc">
+    <div class="doc-crumbs"><a href="/docs">Docs</a><span>/</span>{{ title }}</div>
+    {% block doc %}{% endblock %}
+    <nav class="doc-pager">
+      {% if previous_page %}<a href="/docs/{{ previous_page[0] }}"><span>Previous</span><strong>{{ previous_page[1] }}</strong></a>{% else %}<span></span>{% endif %}
+      {% if next_page %}<a href="/docs/{{ next_page[0] }}" class="next"><span>Next</span><strong>{{ next_page[1] }}</strong></a>{% endif %}
+    </nav>
+    <div class="doc-feedback"><span>Was this page helpful?</span><button class="ghost-button">Yes</button><button class="ghost-button">No</button><a href="/changelog">Updated Dec 2, 2026</a></div>
+  </article>
+  <aside class="doc-toc" id="toc">
+    <span class="side-label">On this page</span>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/tabs.js"></script><script src="/static/docs.js"></script>{% endblock %}

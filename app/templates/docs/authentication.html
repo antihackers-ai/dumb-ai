@@ -1,0 +1,25 @@
+{% extends "docs_base.html" %}
+{% from "_snippets.html" import code_tabs, code, callout %}
+{% block doc %}
+<p class="kicker">Get started</p>
+<h1>Authentication</h1>
+<p class="doc-lede">Every request carries an API key as a bearer token. Keys belong to your organization and can spend from its balance.</p>
+<h2 id="bearer">Bearer tokens</h2>
+<p>Send the key in the <code>Authorization</code> header.</p>
+{{ code_tabs([("cURL", 'curl "http://localhost:8084/v1/models" \\\n  -H "Authorization: Bearer $DUMBAI_API_KEY"'), ("Python", 'import os, httpx\n\nclient = httpx.Client(\n    base_url="http://localhost:8084/v1",\n    headers={"Authorization": f"Bearer {os.environ[\'DUMBAI_API_KEY\']}"},\n)'), ("JavaScript", 'const headers = { Authorization: `Bearer ${process.env.DUMBAI_API_KEY}` };')]) }}
+<h2 id="key-types">Key types</h2>
+<table class="data-table compact">
+  <thead><tr><th>Prefix</th><th>Use</th><th>Billing</th></tr></thead>
+  <tbody>
+    <tr><td><code>dai_live_</code></td><td>Production apps</td><td>Billed at list price</td></tr>
+    <tr><td><code>dai_test_</code></td><td>Local development and CI</td><td>Billed at list price</td></tr>
+  </tbody>
+</table>
+<h2 id="storing">Storing keys</h2>
+<p>Keep keys in environment variables or a secrets manager. Don't commit them or ship them in a browser or mobile app; anyone with a key can spend from your account.</p>
+{{ code('export DUMBAI_API_KEY="dai_live_..."', "Shell") }}
+<h2 id="rotating">Rotating keys</h2>
+<p>Create a new key on the <a href="/dashboard/keys">API keys</a> page, deploy it, then delete the old one. Deleted keys stop working within a minute.</p>
+<h2 id="errors">Authentication errors</h2>
+{{ code('{"detail": "Missing or invalid API key. Send Authorization: Bearer <key>."}', "401 Unauthorized") }}
+{% endblock %}

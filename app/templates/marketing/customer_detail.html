@@ -1,0 +1,49 @@
+{% extends "marketing_base.html" %}
+{% from "_snippets.html" import logo %}
+{% block title %}{{ customer.name }} | DumbAI Customers{% endblock %}
+{% block content %}
+<section class="container detail-hero">
+  <div class="doc-crumbs"><a href="/customers">Customers</a><span>/</span>{{ customer.name }}</div>
+  <div class="story-hero">
+    <div>
+      {{ logo(customer.name, 0) }}
+      <h1 class="story-title">{{ customer.headline }}</h1>
+    </div>
+    <img src="/static/images/photos/{{ customer.photo }}.jpg" alt="" class="story-hero-image">
+  </div>
+  <div class="story-metrics wide">{% for value, label in customer.metrics %}<div><strong>{{ value }}</strong><span>{{ label }}</span></div>{% endfor %}</div>
+</section>
+<section class="section container tight story-body">
+  <aside class="story-facts">
+    <dl>
+      <div><dt>Company</dt><dd>{{ customer.name }}</dd></div>
+      <div><dt>Industry</dt><dd>{{ customer.industry }}</dd></div>
+      <div><dt>Size</dt><dd>{{ customer.size }}</dd></div>
+      <div><dt>Models</dt><dd>dumb-1, dumb-1-mini</dd></div>
+    </dl>
+    <a href="/contact" class="button button-ink button-block">Talk to sales</a>
+  </aside>
+  <article class="prose">
+    <h2>The challenge</h2>
+    <p>{{ customer.challenge }}</p>
+    <blockquote class="pull-quote">&ldquo;{{ customer.quote }}&rdquo;<cite>{{ customer.person }}, {{ customer.role }}</cite></blockquote>
+    <h2>The solution</h2>
+    <p>{{ customer.solution }}</p>
+    <h2>The results</h2>
+    <p>{{ customer.results }}</p>
+  </article>
+</section>
+<section class="section container tight">
+  <h2 class="sub-heading">More stories</h2>
+  <div class="story-grid">
+    {% for other in others %}
+    <a class="story-card" href="/customers/{{ other.slug }}">
+      <img src="/static/images/photos/{{ other.photo }}.jpg" alt="" loading="lazy">
+      <span class="story-industry">{{ other.industry }}</span>
+      <h3>{{ other.headline }}</h3>
+      <span class="story-company">{{ other.name }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

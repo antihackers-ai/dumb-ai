@@ -1,0 +1,14 @@
+{% extends "docs_base.html" %}
+{% from "_snippets.html" import code, callout %}
+{% block doc %}
+<p class="kicker">Operate</p>
+<h1>Usage and billing</h1>
+<p class="doc-lede">You pay per token. Every response tells you what it cost, and the dashboard totals it by key and by day.</p>
+<h2 id="per-request">Per request</h2>
+{{ code('"usage": {\n  "prompt_tokens": 143,\n  "completion_tokens": 31,\n  "total_tokens": 174,\n  "cost_usd": 0.000696,\n  "key_total_cost_usd": 12.481,\n  "spend_limit_usd": null\n}') }}
+<h2 id="per-key">Per key</h2>
+<p><code>GET /v1/usage</code> returns running totals for the key that calls it.</p>
+{{ code('curl "http://localhost:8084/v1/usage" -H "Authorization: Bearer $DUMBAI_API_KEY"') }}
+<h2 id="invoices">Invoices</h2>
+<p>Invoices are issued on the first of each month and listed on the <a href="/dashboard/billing">Billing</a> page.</p>
+{% endblock %}

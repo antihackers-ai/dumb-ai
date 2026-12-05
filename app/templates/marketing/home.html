@@ -1,0 +1,216 @@
+{% extends "marketing_base.html" %}
+{% from "_snippets.html" import curl_snippet, python_snippet, javascript_snippet, photo, logo, section_head %}
+{% block title %}DumbAI API | Answers on tap.{% endblock %}
+{% block content %}
+<section class="hero container">
+  <div class="hero-copy">
+    <a class="eyebrow" href="/models/dumb-1-long"><span class="eyebrow-tag">New</span> dumb-1-long: 128K context in preview <span aria-hidden="true">&rarr;</span></a>
+    <h1>Answers on tap.</h1>
+    <p class="hero-lede">One endpoint for chat, text generation and tool calls. Send a message, get an answer, pay only for the tokens you use.</p>
+    <div class="hero-actions">
+      <a href="/signup" class="button button-ink button-large">Start building</a>
+      <a href="/playground" class="button button-quiet button-large">Open the playground</a>
+    </div>
+    <div class="install-row">
+      <code><span class="prompt-mark">$</span> pip install dumbai</code>
+      <span class="install-note">Python, JavaScript and plain HTTP</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    {{ photo("hero", "A developer at a sunlit desk reading answers on a laptop", "3 / 4") }}
+    <div class="floating-card">
+      <div class="floating-head"><span class="method">POST</span> /v1/chat <span class="floating-status">200 &middot; 184 ms</span></div>
+      <pre class="floating-body"><span class="token-string">"message"</span>: <span class="token-string">"Name my coffee cart"</span>
+
+<span class="token-string">"content"</span>: <span class="token-string">"Grounds for Celebration. Also:</span>
+<span class="token-string">  Bean There, Brewed That."</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="logo-strip container">
+  <span class="logo-strip-label">Teams shipping with DumbAI</span>
+  <div class="logo-row">{% for name in logo_wall %}{{ logo(name, loop.index0) }}{% endfor %}</div>
+</section>
+
+<section class="metrics container">
+  <div><strong>184 ms</strong><span>median time to first token</span></div>
+  <div><strong>2.1B</strong><span>tokens served every day</span></div>
+  <div><strong>99.95%</strong><span>uptime over the last 90 days</span></div>
+  <div><strong>$0.001</strong><span>per 1K tokens on dumb-1-mini</span></div>
+</section>
+
+<section class="section container">
+  {{ section_head("Use cases", "Built for the work your team already does.", "From the support inbox to the legal team, one API covers the text-heavy jobs nobody wants to do twice.", ("/customers", "See customer stories")) }}
+  <div class="usecase-grid">
+    {% for photo_name, label, heading, text in use_cases %}
+    <a class="usecase-card" href="/customers">
+      <img src="/static/images/photos/{{ photo_name }}.jpg" alt="" loading="lazy">
+      <div class="usecase-overlay">
+        <span class="usecase-label">{{ label }}</span>
+        <h3>{{ heading }}</h3>
+        <p>{{ text }}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section container deep-dive">
+  {{ section_head("Platform", "Everything around the model, done for you.") }}
+  <div class="deep-row">
+    <div class="deep-copy">
+      <span class="deep-index">01 &middot; Tools</span>
+      <h3>The model reads the link for you.</h3>
+      <p>Paste a URL and dumb-1 calls its built-in <code>fetch_url</code> tool, reads the page and answers from it. No scraping service, no glue code.</p>
+      <ul class="check-list"><li>Tracking pages, menus, changelogs</li><li>Every call logged with status and timing</li><li>Turn it off per request</li></ul>
+      <a href="/docs/tools" class="link-arrow">Tool calling docs &rarr;</a>
+    </div>
+    <div class="trace-window">
+      <div class="trace-head"><span class="dots"><i></i><i></i><i></i></span><span>conv_1042 &middot; dumb-1</span></div>
+      <div class="trace-line user"><span class="trace-role">user</span><p>Where's my parcel? https://parcelpine.example/track/PP-48213</p></div>
+      <div class="trace-line tool"><span class="trace-role">tool</span><p><code>fetch_url("https://parcelpine.example/track/PP-48213")</code><span class="trace-meta">200 &middot; 312 ms &middot; 3.1 KB</span></p></div>
+      <div class="trace-line assistant"><span class="trace-role">dumb-1</span><p>It left the Reno hub this morning and is out for delivery. Expected by 6 p.m. today.</p></div>
+      <div class="trace-foot"><span>prompt 412</span><span>completion 28</span><span>$0.0018</span></div>
+    </div>
+  </div>
+  <div class="deep-row reverse">
+    <div class="deep-copy">
+      <span class="deep-index">02 &middot; Conversations</span>
+      <h3>Context that sticks around.</h3>
+      <p>Every request belongs to a conversation. Pass its ID back and the model remembers. Fetch the full history with one GET when you need to review or audit it.</p>
+      <ul class="check-list"><li>Simple, readable IDs</li><li>History up to 90 days on Scale</li><li>Browse every chat in the dashboard</li></ul>
+      <a href="/docs/conversations" class="link-arrow">Conversations docs &rarr;</a>
+    </div>
+    <div class="deep-visual">
+      {{ photo("feature-memory", "Notes arranged in a grid on a pale wall", "4 / 3") }}
+      <div class="floating-card small">
+        <div class="floating-head"><span class="method get">GET</span> /v1/conversations/conv_1042</div>
+        <pre class="floating-body"><span class="token-string">"messages"</span>: [
+  {<span class="token-string">"role"</span>: <span class="token-string">"user"</span>, ...},
+  {<span class="token-string">"role"</span>: <span class="token-string">"assistant"</span>, ...}
+]</pre>
+      </div>
+    </div>
+  </div>
+  <div class="deep-row">
+    <div class="deep-copy">
+      <span class="deep-index">03 &middot; Usage</span>
+      <h3>Know what every key costs.</h3>
+      <p>Requests, tokens and spend per key and per model, updated as you go. Compare this week with last, and export it for finance.</p>
+      <ul class="check-list"><li>7, 30 and 90 day views</li><li>Cost returned with every response</li><li>Invoices by key</li></ul>
+      <a href="/dashboard/usage" class="link-arrow">Open the usage page &rarr;</a>
+    </div>
+    <div class="deep-visual">
+      {{ photo("feature-usage", "A team reviewing a chart on a large monitor", "4 / 3") }}
+      <div class="mini-dash">
+        <div class="mini-dash-head"><span>Spend, last 14 days</span><strong>$97.40</strong></div>
+        <div class="mini-bars">{% for height in [32, 40, 28, 22, 46, 52, 38, 44, 58, 50, 61, 92, 55, 66] %}<i style="height: {{ height }}%"{% if loop.last %} class="today"{% endif %}></i>{% endfor %}</div>
+      </div>
+    </div>
+  </div>
+  <div class="mini-feature-grid">
+    <div class="mini-feature"><svg viewBox="0 0 24 24"><path d="M4 12h4l3-7 4 14 3-7h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h4>Streaming</h4><p>Server-sent events, word by word.</p></div>
+    <div class="mini-feature"><svg viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h4>SDKs</h4><p>Typed clients for Python and JavaScript.</p></div>
+    <div class="mini-feature"><svg viewBox="0 0 24 24"><path d="M12 4v8l5 3M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><h4>Webhooks</h4><p>Usage, key and invoice events.</p></div>
+    <div class="mini-feature"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 0 1 0 5.8M18 14.5c1.9.7 3 2.6 3 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><h4>Team roles</h4><p>Owner, Developer and Billing access.</p></div>
+  </div>
+</section>
+
+<section class="section container" id="models">
+  {{ section_head("Models", "Four sizes. Same simple API.", "Pick the big one for quality, the small one for speed, the long one for documents.", ("/models", "Compare all models")) }}
+  <div class="model-grid four">
+    {% for model in models %}
+    <a class="model-card" href="/models/{{ model.id }}">
+      <div class="model-card-top"><span class="model-name">{{ model.id }}</span><span class="pill {{ 'pill-quiet' if model.badge in ('Legacy', 'Fast') }}">{{ model.badge }}</span></div>
+      <p>{{ model.tagline }}</p>
+      <dl class="spec-list">
+        <div><dt>Context</dt><dd>{{ (model.context // 1024) }}K</dd></div>
+        <div><dt>Speed</dt><dd>{{ model.speed }}</dd></div>
+        <div><dt>Per 1K</dt><dd>${{ model.price }}</dd></div>
+      </dl>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="code-band">
+  <div class="container code-band-grid">
+    <div class="code-band-copy">
+      <span class="kicker kicker-dark">Quickstart</span>
+      <h2>Your first answer in one request.</h2>
+      <p>Grab a key from the dashboard, send a message, read the reply. That's the whole API.</p>
+      <ul class="check-list">
+        <li>Plain JSON over HTTPS</li>
+        <li>Bearer keys, one per app</li>
+        <li>Usage returned with every response</li>
+      </ul>
+      <a href="/docs/quickstart" class="button button-light">Read the quickstart</a>
+    </div>
+    <div class="code-window" data-tabs>
+      <div class="code-window-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <div class="tab-row">
+          <button class="tab active" data-tab="curl">cURL</button>
+          <button class="tab" data-tab="python">Python</button>
+          <button class="tab" data-tab="javascript">JavaScript</button>
+        </div>
+      </div>
+      <pre class="code-block dark" data-panel="curl"><code>{{ curl_snippet(demo_key) | highlight }}</code></pre>
+      <pre class="code-block dark" data-panel="python" hidden><code>{{ python_snippet(demo_key) | highlight }}</code></pre>
+      <pre class="code-block dark" data-panel="javascript" hidden><code>{{ javascript_snippet(demo_key) | highlight }}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section container">
+  {{ section_head("Customers", "Teams that answer faster.", "", ("/customers", "All customer stories")) }}
+  {% set featured = customers[0] %}
+  <a class="story-feature" href="/customers/{{ featured.slug }}">
+    <img src="/static/images/photos/{{ featured.photo }}.jpg" alt="" loading="lazy">
+    <div class="story-feature-body">
+      {{ logo(featured.name, 0) }}
+      <blockquote>&ldquo;{{ featured.quote }}&rdquo;</blockquote>
+      <cite>{{ featured.person }}, {{ featured.role }}</cite>
+      <div class="story-metrics">{% for value, label in featured.metrics %}<div><strong>{{ value }}</strong><span>{{ label }}</span></div>{% endfor %}</div>
+      <span class="link-arrow">Read the story &rarr;</span>
+    </div>
+  </a>
+  <div class="story-grid">
+    {% for customer in customers[1:4] %}
+    <a class="story-card" href="/customers/{{ customer.slug }}">
+      <img src="/static/images/photos/{{ customer.photo }}.jpg" alt="" loading="lazy">
+      <span class="story-industry">{{ customer.industry }}</span>
+      <h3>{{ customer.headline }}</h3>
+      <span class="story-company">{{ customer.name }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section container">
+  <div class="wide-photo">
+    {{ photo("studio-wide", "A calm open-plan studio at golden hour", "16 / 9") }}
+    <div class="wide-quote">
+      <span class="kicker kicker-dark">Enterprise</span>
+      <p>SSO, audit logs, custom retention and a named support engineer. Built for teams with a security review.</p>
+      <div class="wide-actions"><a href="/contact" class="button button-light">Talk to sales</a><a href="/pricing" class="button button-outline-light">Compare plans</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section container">
+  {{ section_head("Blog", "Notes from the team.", "", ("/blog", "All posts")) }}
+  <div class="post-grid">
+    {% for post in posts %}
+    <a class="post-card" href="/blog/{{ post.slug }}">
+      <img src="/static/images/photos/{{ post.cover }}.jpg" alt="" loading="lazy">
+      <span class="post-meta">{{ post.tag }} &middot; {{ post.minutes }} min read</span>
+      <h3>{{ post.title }}</h3>
+      <p>{{ post.excerpt }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/tabs.js"></script>{% endblock %}

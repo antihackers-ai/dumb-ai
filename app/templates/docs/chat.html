@@ -1,0 +1,34 @@
+{% extends "docs_base.html" %}
+{% from "_snippets.html" import code_tabs, code, callout %}
+{% block doc %}
+<p class="kicker">Core API</p>
+<h1>Chat</h1>
+<p class="doc-lede"><code>POST /v1/chat</code> sends one user message and returns the model's answer. It's the only endpoint you need for most apps.</p>
+<h2 id="request">Request body</h2>
+<table class="data-table compact params">
+  <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>message</code> <span class="required">required</span></td><td>string</td><td>The user's message.</td></tr>
+    <tr><td><code>system</code></td><td>string</td><td>Instructions for the model. Added to our base instructions. Default: <code>"You are a helpful assistant."</code></td></tr>
+    <tr><td><code>model</code></td><td>string</td><td>Model ID. Default: <code>dumb-1</code>.</td></tr>
+    <tr><td><code>conversation_id</code></td><td>string</td><td>Continue an existing conversation.</td></tr>
+    <tr><td><code>tools</code></td><td>string[]</td><td>Tools the model may call. Default: <code>["fetch_url"]</code>.</td></tr>
+    <tr><td><code>stream</code></td><td>boolean</td><td>Send the answer as server-sent events. See <a href="/docs/streaming">Streaming</a>.</td></tr>
+  </tbody>
+</table>
+<h2 id="example">Example</h2>
+{{ code_tabs([("cURL", 'curl "http://localhost:8084/v1/chat" \\\n  -H "Authorization: Bearer $DUMBAI_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{\n    "model": "dumb-1",\n    "system": "You answer support questions for Sample Labs.",\n    "message": "How do I rotate an API key?"\n  }\''), ("Python", 'from dumbai import DumbAI\n\nclient = DumbAI()\nanswer = client.chat(\n    model="dumb-1",\n    system="You answer support questions for Sample Labs.",\n    message="How do I rotate an API key?",\n)\nprint(answer.message.content)'), ("JavaScript", 'import DumbAI from "@dumbai/sdk";\n\nconst client = new DumbAI();\nconst answer = await client.chat({\n  model: "dumb-1",\n  system: "You answer support questions for Sample Labs.",\n  message: "How do I rotate an API key?",\n});\nconsole.log(answer.message.content);')]) }}
+<h2 id="system-prompts">System prompts</h2>
+<p>The <code>system</code> field sets the model's role and tone. It's placed into the prompt next to our base instructions, followed by the conversation so far and the new message.</p>
+{{ callout("Keep system prompts short and specific. One role, a few rules, and the facts the model needs.", "tip") }}
+<h2 id="response">Response</h2>
+<table class="data-table compact params">
+  <thead><tr><th>Field</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>message.content</code></td><td>The answer.</td></tr>
+    <tr><td><code>conversation_id</code></td><td>Pass this back to continue.</td></tr>
+    <tr><td><code>tool_calls</code></td><td>Tools the model called, with arguments and status.</td></tr>
+    <tr><td><code>usage</code></td><td>Tokens, cost of this request and running total for the key.</td></tr>
+  </tbody>
+</table>
+{% endblock %}

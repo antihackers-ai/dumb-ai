@@ -1,0 +1,21 @@
+{% extends "docs_base.html" %}
+{% from "_snippets.html" import code_tabs, code %}
+{% block doc %}
+<p class="kicker">Integrate</p>
+<h1>SDKs</h1>
+<p class="doc-lede">Official clients for Python and JavaScript. Both read <code>DUMBAI_API_KEY</code> from the environment, retry on 429 and 5xx, and return typed responses.</p>
+<h2 id="install">Install</h2>
+{{ code_tabs([("Python", "pip install dumbai"), ("JavaScript", "npm install @dumbai/sdk")]) }}
+<h2 id="usage">Usage</h2>
+{{ code_tabs([("Python", 'from dumbai import DumbAI\n\nclient = DumbAI()\nanswer = client.chat(message="Name my coffee cart")\nprint(answer.message.content)\nprint(answer.usage.cost_usd)'), ("JavaScript", 'import DumbAI from "@dumbai/sdk";\n\nconst client = new DumbAI();\nconst answer = await client.chat({ message: "Name my coffee cart" });\nconsole.log(answer.message.content);')]) }}
+<h2 id="async">Async Python</h2>
+{{ code('from dumbai import AsyncDumbAI\n\nclient = AsyncDumbAI()\nanswer = await client.chat(message="Hello")') }}
+<h2 id="versions">Versions</h2>
+<table class="data-table compact">
+  <thead><tr><th>Package</th><th>Latest</th><th>Runtime</th></tr></thead>
+  <tbody>
+    <tr><td><code>dumbai</code></td><td>1.4.0</td><td>Python 3.9+</td></tr>
+    <tr><td><code>@dumbai/sdk</code></td><td>1.3.2</td><td>Node 18+, Deno, Bun</td></tr>
+  </tbody>
+</table>
+{% endblock %}

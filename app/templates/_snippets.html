@@ -32,3 +32,49 @@ console.log(answer.message.content);
   <figcaption class="photo-slot-label">{{ name }}.jpg</figcaption>
 </figure>
 {%- endmacro %}
+{% macro code_tabs(examples) -%}
+<div class="code-window light" data-tabs>
+  <div class="code-window-bar">
+    <div class="tab-row">
+      {% for label, code in examples %}<button class="tab{{ ' active' if loop.first }}" data-tab="{{ label }}">{{ label }}</button>{% endfor %}
+    </div>
+    <button class="copy-button" data-copy>Copy</button>
+  </div>
+  {% for label, code in examples %}<pre class="code-block" data-panel="{{ label }}"{{ ' hidden' if not loop.first }}><code>{{ code | highlight }}</code></pre>{% endfor %}
+</div>
+{%- endmacro %}
+{% macro code(source, title="") -%}
+<div class="code-window light">
+  {% if title %}<div class="code-window-bar"><span class="code-title">{{ title }}</span></div>{% endif %}
+  <pre class="code-block"><code>{{ source | highlight }}</code></pre>
+</div>
+{%- endmacro %}
+{% macro callout(text, kind="note") -%}
+<div class="callout callout-{{ kind }}"><strong>{{ "Tip" if kind == "tip" else "Note" }}</strong><span>{{ text }}</span></div>
+{%- endmacro %}
+{% macro logo(name, index) -%}
+<span class="logo-mark">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    {% set shape = index % 8 %}
+    {% if shape == 0 %}<path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z" fill="currentColor"/>
+    {% elif shape == 1 %}<rect x="4" y="9" width="16" height="10" rx="5" fill="currentColor"/><circle cx="12" cy="7" r="3" fill="currentColor"/>
+    {% elif shape == 2 %}<path d="M4 20c2-8 6-14 16-16-2 10-8 14-16 16z" fill="currentColor"/>
+    {% elif shape == 3 %}<path d="M3 18L12 5l9 13z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+    {% elif shape == 4 %}<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="currentColor"/>
+    {% elif shape == 5 %}<path d="M3 14c3-3 6-3 9 0s6 3 9 0M3 9c3-3 6-3 9 0s6 3 9 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    {% elif shape == 6 %}<path d="M5 4h14v4H9v4h8v4H9v4H5z" fill="currentColor"/>
+    {% else %}<circle cx="8" cy="12" r="5" fill="currentColor"/><circle cx="16" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/>{% endif %}
+  </svg>
+  <span>{{ name }}</span>
+</span>
+{%- endmacro %}
+{% macro section_head(kicker, heading, text="", link=None) -%}
+<div class="section-head{{ ' with-link' if link }}">
+  <div>
+    <span class="kicker">{{ kicker }}</span>
+    <h2>{{ heading }}</h2>
+    {% if text %}<p>{{ text }}</p>{% endif %}
+  </div>
+  {% if link %}<a href="{{ link[0] }}" class="link-arrow">{{ link[1] }} &rarr;</a>{% endif %}
+</div>
+{%- endmacro %}

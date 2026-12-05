@@ -1,0 +1,29 @@
+{% extends "marketing_base.html" %}
+{% block title %}Contact sales | DumbAI API{% endblock %}
+{% block footer_cta %}{% endblock %}
+{% block content %}
+<section class="container contact-layout">
+  <div>
+    <span class="kicker">Contact sales</span>
+    <h1>Let's talk about your volume.</h1>
+    <p class="hero-lede">Custom pricing, SSO, private deployments and a named support engineer. We reply within one business day.</p>
+    <figure class="contact-photo"><img src="/static/images/photos/contact-sales.jpg" alt="An account manager on a call"><figcaption><strong>Nora Lindgren</strong><span>Head of Sales</span></figcaption></figure>
+  </div>
+  <div class="form-card">
+    {% if sent %}
+    <div class="notice"><strong>Thanks.</strong> We'll be in touch within one business day.</div>
+    {% endif %}
+    <form method="post" action="/contact" class="form-grid">
+      <label class="field"><span>First name</span><input type="text" placeholder="Dana"></label>
+      <label class="field"><span>Last name</span><input type="text" placeholder="Ruiz"></label>
+      <label class="field full"><span>Work email</span><input type="email" placeholder="dana@company.com"></label>
+      <label class="field"><span>Company</span><input type="text" placeholder="Sample Labs"></label>
+      <label class="field"><span>Company size</span><select><option>1-50</option><option>51-200</option><option>201-1,000</option><option>1,000+</option></select></label>
+      <label class="field full"><span>Monthly token volume</span><select><option>Under 10M</option><option>10M to 100M</option><option>100M to 1B</option><option>Over 1B</option></select></label>
+      <label class="field full"><span>How can we help?</span><textarea rows="4" placeholder="Tell us about your use case"></textarea></label>
+      <button class="button button-ink button-large full" type="submit">Contact sales</button>
+      <p class="muted small full">Sample form. Nothing is sent anywhere. Don't enter real details.</p>
+    </form>
+  </div>
+</section>
+{% endblock %}

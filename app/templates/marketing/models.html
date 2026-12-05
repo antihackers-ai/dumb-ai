@@ -1,0 +1,48 @@
+{% extends "marketing_base.html" %}
+{% from "_snippets.html" import section_head %}
+{% block title %}Models | DumbAI API{% endblock %}
+{% block content %}
+<section class="page-hero dark-hero">
+  <img src="/static/images/photos/models-hero.jpg" alt="" class="page-hero-image">
+  <div class="container page-hero-inner">
+    <span class="kicker kicker-dark">Models</span>
+    <h1>Four models. One endpoint.</h1>
+    <p>Switch with a single field. Every model speaks the same request and response format.</p>
+  </div>
+</section>
+<section class="section container tight">
+  <div class="catalog">
+    {% for model in models %}
+    <a class="catalog-row" href="/models/{{ model.id }}">
+      <div class="catalog-name"><span class="model-name">{{ model.id }}</span><span class="pill {{ 'pill-quiet' if model.badge in ('Legacy', 'Fast') }}">{{ model.badge }}</span></div>
+      <p>{{ model.tagline }}</p>
+      <dl class="catalog-specs">
+        <div><dt>Context</dt><dd>{{ "{:,}".format(model.context) }}</dd></div>
+        <div><dt>First token</dt><dd>{{ model.speed }}</dd></div>
+        <div><dt>Per 1K tokens</dt><dd>${{ model.price }}</dd></div>
+        <div><dt>Status</dt><dd>{{ model.status }}</dd></div>
+      </dl>
+      <span class="catalog-arrow">&rarr;</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+<section class="section container">
+  {{ section_head("Compare", "Side by side.") }}
+  <div class="table-scroll">
+    <table class="compare-table">
+      <thead><tr><th></th>{% for model in models %}<th><span class="model-name small">{{ model.id }}</span></th>{% endfor %}</tr></thead>
+      <tbody>
+        <tr><th>Context window</th>{% for model in models %}<td>{{ "{:,}".format(model.context) }} tokens</td>{% endfor %}</tr>
+        <tr><th>Max output</th>{% for model in models %}<td>{{ "{:,}".format(model.max_output) }} tokens</td>{% endfor %}</tr>
+        <tr><th>Time to first token</th>{% for model in models %}<td>{{ model.speed }}</td>{% endfor %}</tr>
+        <tr><th>Throughput</th>{% for model in models %}<td>{{ model.throughput }}</td>{% endfor %}</tr>
+        <tr><th>Tool calling</th>{% for model in models %}<td>{% if model.tools %}<span class="yes">&#10003;</span>{% else %}<span class="no">&mdash;</span>{% endif %}</td>{% endfor %}</tr>
+        <tr><th>Price per 1K tokens</th>{% for model in models %}<td>${{ model.price }}</td>{% endfor %}</tr>
+        <tr><th>Released</th>{% for model in models %}<td>{{ model.released }}</td>{% endfor %}</tr>
+        <tr><th>Status</th>{% for model in models %}<td>{{ model.status }}</td>{% endfor %}</tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

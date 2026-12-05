@@ -1,0 +1,33 @@
+{% extends "marketing_base.html" %}
+{% block title %}Blog | DumbAI API{% endblock %}
+{% block content %}
+<section class="container page-intro">
+  <span class="kicker">Blog</span>
+  <h1>Notes from the team.</h1>
+  <p>Engineering deep-dives, product updates and lessons from running an API at scale.</p>
+</section>
+<section class="container">
+  {% set lead = posts[0] %}
+  <a class="post-lead" href="/blog/{{ lead.slug }}">
+    <img src="/static/images/photos/{{ lead.cover }}.jpg" alt="" loading="lazy">
+    <div>
+      <span class="post-meta">{{ lead.tag }} &middot; {{ lead.date }} &middot; {{ lead.minutes }} min read</span>
+      <h2>{{ lead.title }}</h2>
+      <p>{{ lead.excerpt }}</p>
+      <div class="author"><span class="author-avatar">{{ lead.author[0] }}</span><span><strong>{{ lead.author }}</strong><small>{{ lead.role }}</small></span></div>
+    </div>
+  </a>
+  <div class="filter-row"><button class="chip active">All posts</button><button class="chip">Engineering</button><button class="chip">Product</button><button class="chip">Infrastructure</button><button class="chip">Customers</button></div>
+  <div class="post-grid two">
+    {% for post in posts[1:] %}
+    <a class="post-card" href="/blog/{{ post.slug }}">
+      <img src="/static/images/photos/{{ post.cover }}.jpg" alt="" loading="lazy">
+      <span class="post-meta">{{ post.tag }} &middot; {{ post.date }} &middot; {{ post.minutes }} min read</span>
+      <h3>{{ post.title }}</h3>
+      <p>{{ post.excerpt }}</p>
+      <div class="author"><span class="author-avatar">{{ post.author[0] }}</span><span><strong>{{ post.author }}</strong><small>{{ post.role }}</small></span></div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

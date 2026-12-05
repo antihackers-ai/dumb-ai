@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ "Sign up" if mode == "signup" else "Log in" }} | DumbAI API{% endblock %}
+{% block body %}
+<div class="auth-layout">
+  <div class="auth-form-side">
+    {% include "_wordmark.html" %}
+    <div class="auth-form">
+      <h1>{{ "Create your account" if mode == "signup" else "Welcome back" }}</h1>
+      <p class="muted">{{ "Start with $5 in free credit. No card needed." if mode == "signup" else "Log in to your DumbAI dashboard." }}</p>
+      <button class="button button-quiet button-block sso-button" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 8h6" stroke="currentColor" stroke-width="1.4"/></svg>Continue with SSO</button>
+      <div class="divider"><span>or</span></div>
+      <form method="post" action="/{{ mode }}" class="form-stack">
+        {% if mode == "signup" %}<label class="field"><span>Full name</span><input type="text" placeholder="Dana Ruiz"></label>{% endif %}
+        <label class="field"><span>Work email</span><input type="email" placeholder="dana@company.com" value="{{ '' if mode == 'signup' else 'dev@sample-labs.example' }}"></label>
+        <label class="field"><span>Password {% if mode == "login" %}<a href="/login" class="text-link">Forgot?</a>{% endif %}</span><input type="password" placeholder="At least 12 characters"></label>
+        <button class="button button-ink button-block button-large" type="submit">{{ "Create account" if mode == "signup" else "Log in" }}</button>
+      </form>
+      <p class="auth-switch">{% if mode == "signup" %}Already have an account? <a href="/login" class="text-link">Log in</a>{% else %}New to DumbAI? <a href="/signup" class="text-link">Create an account</a>{% endif %}</p>
+      <p class="muted small">Sample sign-in. Any details go straight to the Sample Labs demo dashboard.</p>
+    </div>
+  </div>
+  <div class="auth-image-side">
+    <img src="/static/images/photos/auth-side.jpg" alt="">
+    <blockquote><p>&ldquo;We wired DumbAI into our support inbox over lunch.&rdquo;</p><cite>Priya Natarajan, Sample Labs</cite></blockquote>
+  </div>
+</div>
+{% endblock %}

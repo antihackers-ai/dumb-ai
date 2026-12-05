@@ -1,0 +1,31 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Profile | DumbAI API{% endblock %}
+{% block crumbs %}<span>{{ account.name }}</span><span class="crumb-sep">/</span><strong>Profile</strong>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Settings</h1><p class="muted">Your personal account.</p></div></div>
+<nav class="tabs-nav"><a href="/dashboard/settings">Organization</a><a href="/dashboard/profile" class="active">Your profile</a><a href="/dashboard/team">Members</a><a href="/dashboard/billing">Billing</a></nav>
+<section class="settings-section">
+  <div class="settings-copy"><h3>Profile</h3><p class="muted small">Shown to your teammates.</p></div>
+  <div class="panel panel-pad form-grid">
+    <div class="field full profile-row"><span class="member-avatar large">DR</span><button class="button button-quiet" type="button">Change photo</button></div>
+    <label class="field"><span>Name</span><input type="text" value="Dana Ruiz"></label>
+    <label class="field"><span>Email</span><input type="email" value="dev@sample-labs.example"></label>
+  </div>
+</section>
+<section class="settings-section">
+  <div class="settings-copy"><h3>Security</h3><p class="muted small">Sign-in and sessions.</p></div>
+  <div class="panel panel-pad form-grid">
+    <div class="field full row-between"><div><strong>Two-factor authentication</strong><p class="muted small">Not enabled</p></div><button class="button button-quiet" type="button">Enable</button></div>
+    <div class="field full row-between"><div><strong>Password</strong><p class="muted small">Last changed 2026-09-14</p></div><button class="button button-quiet" type="button">Change</button></div>
+    <div class="field full row-between"><div><strong>Active sessions</strong><p class="muted small">2 browsers</p></div><button class="button button-quiet" type="button">Sign out everywhere</button></div>
+  </div>
+</section>
+<section class="settings-section">
+  <div class="settings-copy"><h3>Notifications</h3><p class="muted small">What we email you about.</p></div>
+  <div class="panel panel-pad form-grid">
+    <div class="field full"><label class="toggle"><input type="checkbox" checked><i></i><span>Usage alerts</span></label></div>
+    <div class="field full"><label class="toggle"><input type="checkbox" checked><i></i><span>Model deprecations</span></label></div>
+    <div class="field full"><label class="toggle"><input type="checkbox"><i></i><span>Product updates</span></label></div>
+  </div>
+</section>
+{% endblock %}

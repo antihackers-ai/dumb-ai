@@ -1,0 +1,27 @@
+{% extends "marketing_base.html" %}
+{% block title %}Status | DumbAI API{% endblock %}
+{% block footer_cta %}{% endblock %}
+{% block content %}
+<section class="container page-intro">
+  <span class="kicker">Status</span>
+  <h1>System status</h1>
+</section>
+<section class="container">
+  <div class="status-banner"><span class="status-dot large"></span><div><strong>All systems operational</strong><span>Updated a minute ago</span></div><button class="button button-quiet">Subscribe to updates</button></div>
+  <div class="panel status-panel">
+    {% for name, bars in components %}
+    <div class="status-component">
+      <div class="status-component-head"><strong>{{ name }}</strong><span class="status-ok">Operational</span></div>
+      <div class="uptime-bars">{% for bar in bars %}<i class="{{ bar }}"></i>{% endfor %}</div>
+      <div class="uptime-foot"><span>90 days ago</span><span>{{ "%.2f" | format(100 - (bars | select("equalto", "down") | list | length) * 0.4 - (bars | select("equalto", "degraded") | list | length) * 0.05) }}% uptime</span><span>Today</span></div>
+    </div>
+    {% endfor %}
+  </div>
+  <h2 class="sub-heading">Past incidents</h2>
+  <div class="incident-list">
+    {% for incident_date, heading, state, text in incidents %}
+    <article class="incident"><time>{{ incident_date }}</time><div><h3>{{ heading }} <span class="pill pill-quiet">{{ state }}</span></h3><p>{{ text }}</p></div></article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

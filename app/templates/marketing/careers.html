@@ -1,0 +1,29 @@
+{% extends "marketing_base.html" %}
+{% block title %}Careers | DumbAI API{% endblock %}
+{% block content %}
+<section class="container split-hero">
+  <div>
+    <span class="kicker">Careers</span>
+    <h1>Build the boring parts of AI really well.</h1>
+    <p class="hero-lede">We're a small team that cares about fast APIs, clear docs and honest pricing. Remote-friendly, with studios in San Francisco and New York.</p>
+    <a href="#roles" class="button button-ink button-large">See open roles</a>
+  </div>
+  <img src="/static/images/photos/careers-hero.jpg" alt="Team sketching on a whiteboard" class="split-hero-image">
+</section>
+<section class="section container">
+  <div class="value-grid">
+    <div><h3>Small team, big surface</h3><p>48 people serving 2 billion tokens a day. Everyone ships.</p></div>
+    <div><h3>Remote-friendly</h3><p>Work from anywhere between UTC-8 and UTC+2, meet up twice a year.</p></div>
+    <div><h3>Real benefits</h3><p>Full health cover, $2,000 learning budget, 16 weeks parental leave.</p></div>
+    <div><h3>Fair pay</h3><p>Published salary bands and meaningful equity for every role.</p></div>
+  </div>
+</section>
+<section class="section container" id="roles">
+  <h2 class="sub-heading">Open roles</h2>
+  <div class="job-list">
+    {% for team, title, location in jobs %}
+    <a class="job-row" href="/contact"><span class="job-team">{{ team }}</span><strong>{{ title }}</strong><span class="muted">{{ location }}</span><span class="catalog-arrow">&rarr;</span></a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "docs_base.html" %}
+{% from "_snippets.html" import code_tabs, code, callout %}
+{% block doc %}
+<p class="kicker">Core API</p>
+<h1>Conversations</h1>
+<p class="doc-lede">Every chat request belongs to a conversation. Pass its ID back to keep context, and fetch the history whenever you need it.</p>
+<h2 id="continue">Continuing a conversation</h2>
+{{ code('curl "http://localhost:8084/v1/chat" \\\n  -H "Authorization: Bearer $DUMBAI_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{"message": "And how long does that take?", "conversation_id": "conv_1007"}\'') }}
+<h2 id="history">Fetching history</h2>
+<p><code>GET /v1/conversations/{id}</code> returns every message in order, with the system prompt and model.</p>
+{{ code_tabs([("cURL", 'curl "http://localhost:8084/v1/conversations/conv_1007" \\\n  -H "Authorization: Bearer $DUMBAI_API_KEY"'), ("Python", 'history = client.conversations.get("conv_1007")\nfor message in history.messages:\n    print(message.role, message.content)')]) }}
+{{ code('{\n  "id": "conv_1007",\n  "model": "dumb-1",\n  "system_prompt": "You answer support questions for Sample Labs.",\n  "created": "2026-12-04T16:02:11+00:00",\n  "messages": [\n    {"role": "user", "content": "How do I rotate an API key?"},\n    {"role": "assistant", "content": "Open Dashboard, then API keys..."}\n  ]\n}', "200 OK") }}
+<h2 id="listing">Listing conversations</h2>
+<p><code>GET /v1/conversations</code> lists your organization's conversations, newest first.</p>
+<h2 id="ids">Conversation IDs</h2>
+<p>IDs look like <code>conv_1007</code> and are assigned in order. Store them next to your own user or ticket IDs.</p>
+<h2 id="retention">Retention</h2>
+{{ callout("History is kept for 7 days on Pay as you go and 90 days on Scale. Enterprise plans set their own retention.") }}
+{% endblock %}
