@@ -128,5 +128,45 @@
     "name": "models-hero",
     "aspect_ratio": "16:9",
     "prompt": "Abstract still life: a large faceted clear glass prism standing on a smooth dark charcoal stone slab, a single sharp beam of warm sunlight passing through it and splitting into a vivid soft rainbow spectrum that spreads across the stone, deep dark background, dramatic chiaroscuro, minimal and precise, macro product photography, no text, no logos. Full-bleed, the scene fills the entire frame edge to edge, no borders or margins."
+  },
+  {
+    "name": "hero-abstract",
+    "aspect_ratio": "16:9",
+    "prompt": "Abstract macro photograph of warm light passing through several overlapping curved sheets of frosted translucent glass, soft layered gradients from cream to sand with a thin glowing vermilion edge where the sheets overlap, shallow depth of field, serene and luminous. Fine art still life photography, soft diffused light, warm palette of cream, oat, sand and charcoal with one muted vermilion accent, calm, minimal, precise, gentle film grain, no people, no text, no logos, no letters or symbols. Full-bleed, the scene fills the entire frame edge to edge, no borders or margins."
+  },
+  {
+    "name": "news-long",
+    "aspect_ratio": "4:3",
+    "prompt": "A tall neat stack of hundreds of cream paper sheets seen from the side so the edges form fine horizontal lines, one sheet slightly pulled out in muted vermilion, on a pale stone surface. Fine art still life photography, soft diffused light, warm palette of cream, oat, sand and charcoal with one muted vermilion accent, calm, minimal, precise, gentle film grain, no people, no text, no logos, no letters or symbols. Full-bleed, the scene fills the entire frame edge to edge, no borders or margins."
+  },
+  {
+    "name": "news-research",
+    "aspect_ratio": "4:3",
+    "prompt": "A single drop of muted vermilion ink diffusing into clear water in soft billowing plumes against a warm cream background, frozen mid-motion. Fine art still life photography, soft diffused light, warm palette of cream, oat, sand and charcoal with one muted vermilion accent, calm, minimal, precise, gentle film grain, no people, no text, no logos, no letters or symbols. Full-bleed, the scene fills the entire frame edge to edge, no borders or margins."
+  },
+  {
+    "name": "news-platform",
+    "aspect_ratio": "4:3",
+    "prompt": "Overhead view of a precise grid of small pale wooden blocks on a sand-colored linen surface, one block painted muted vermilion and slightly raised, long soft shadows. Fine art still life photography, soft diffused light, warm palette of cream, oat, sand and charcoal with one muted vermilion accent, calm, minimal, precise, gentle film grain, no people, no text, no logos, no letters or symbols. Full-bleed, the scene fills the entire frame edge to edge, no borders or margins."
+  },
+  {
+    "name": "art-sky",
+    "aspect_ratio": "1:1",
+    "prompt": "Pale sky blue melting into soft white and a band of warm peach near the bottom. Soft-focus abstract painting, large blurred overlapping color fields with gentle grain and subtle brush texture, calm and luminous, no shapes that read as objects, no people, no text, no logos, no letters or symbols. Full-bleed, the color fills the entire frame edge to edge, no borders or margins."
+  },
+  {
+    "name": "art-sage",
+    "aspect_ratio": "1:1",
+    "prompt": "Sage green and mint fading into cream, with a faint warm yellow glow in one corner. Soft-focus abstract painting, large blurred overlapping color fields with gentle grain and subtle brush texture, calm and luminous, no shapes that read as objects, no people, no text, no logos, no letters or symbols. Full-bleed, the color fills the entire frame edge to edge, no borders or margins."
+  },
+  {
+    "name": "art-dusk",
+    "aspect_ratio": "1:1",
+    "prompt": "Deep navy fading into dusty rose and a soft warm orange horizon glow. Soft-focus abstract painting, large blurred overlapping color fields with gentle grain and subtle brush texture, calm and luminous, no shapes that read as objects, no people, no text, no logos, no letters or symbols. Full-bleed, the color fills the entire frame edge to edge, no borders or margins."
+  },
+  {
+    "name": "art-sand",
+    "aspect_ratio": "1:1",
+    "prompt": "Warm sand, apricot and soft terracotta fields blending into off-white. Soft-focus abstract painting, large blurred overlapping color fields with gentle grain and subtle brush texture, calm and luminous, no shapes that read as objects, no people, no text, no logos, no letters or symbols. Full-bleed, the color fills the entire frame edge to edge, no borders or margins."
   }
 ]

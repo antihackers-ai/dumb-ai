@@ -141,3 +141,8 @@ def save_settings():
 @router.get("/dashboard/profile")
 def profile(request: Request):
     return render(request, "dashboard/profile.html", "profile")
+
+
+@router.get("/dashboard/models")
+def models_page(request: Request):
+    return render(request, "dashboard/models.html", "models")

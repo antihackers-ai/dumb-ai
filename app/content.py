@@ -79,55 +79,66 @@ MODELS_BY_ID = {model["id"]: model for model in MODELS}
 
 MEGA_MENU = [
     {
-        "title": "Product",
+        "title": "Research",
         "links": [
-            ("/models", "Models", "Four sizes, one API"),
-            ("/playground", "Playground", "Try prompts in the browser"),
-            ("/pricing", "Pricing", "Pay per token, no seats"),
-            ("/changelog", "Changelog", "What shipped this week"),
-            ("/status", "Status", "Uptime and incidents"),
+            ("/blog/tool-calling-in-production", "Tool use in production", ""),
+            ("/blog/faster-first-tokens", "Faster first tokens", ""),
+            ("/models/dumb-1-long", "Long-context recall", ""),
+            ("/blog", "Research index", ""),
         ],
-        "feature": ("/models/dumb-1-long", "New: dumb-1-long", "128K context in preview", "models-hero"),
     },
     {
-        "title": "Developers",
+        "title": "Models",
         "links": [
-            ("/docs", "Documentation", "Guides and concepts"),
-            ("/docs/quickstart", "Quickstart", "First answer in a minute"),
-            ("/reference", "API reference", "Every endpoint and field"),
-            ("/docs/sdks", "SDKs", "Python and JavaScript"),
-            ("/docs/webhooks", "Webhooks", "Usage and spend events"),
+            ("/models/dumb-1", "dumb-1", ""),
+            ("/models/dumb-1-mini", "dumb-1-mini", ""),
+            ("/models/dumb-1-long", "dumb-1-long", ""),
+            ("/models", "All models", ""),
         ],
-        "feature": ("/blog/tool-calling-in-production", "Tool calling in production", "Read the guide", "blog-tool-calling"),
     },
     {
-        "title": "Customers",
+        "title": "Platform",
         "links": [
-            ("/customers", "All stories", "Teams that ship with DumbAI"),
-            ("/customers/lantern-legal", "Lantern Legal", "Contract summaries"),
-            ("/customers/brightloaf", "Brightloaf Bakery Co.", "Order inbox on autopilot"),
-            ("/customers/parcelpine", "Parcelpine", "Shipping support at scale"),
+            ("/platform", "Platform overview", ""),
+            ("/pricing", "Pricing", ""),
+            ("/docs", "Documentation", ""),
+            ("/playground", "Playground", ""),
+            ("/status", "Status", ""),
         ],
-        "feature": ("/customers/mossgrove-schools", "Mossgrove Schools", "Lesson help for 40 schools", "customer-mossgrove"),
+    },
+    {
+        "title": "Business",
+        "links": [
+            ("/customers", "Customer stories", ""),
+            ("/pricing", "Plans", ""),
+            ("/contact", "Contact sales", ""),
+        ],
     },
     {
         "title": "Company",
         "links": [
-            ("/about", "About", "Who we are"),
-            ("/careers", "Careers", "Eight open roles"),
-            ("/blog", "Blog", "Notes from the team"),
-            ("/contact", "Contact sales", "Volume pricing and terms"),
+            ("/about", "About us", ""),
+            ("/careers", "Careers", ""),
+            ("/changelog", "Changelog", ""),
+            ("/blog", "News", ""),
         ],
-        "feature": ("/careers", "We're hiring", "Remote-friendly, eight roles", "careers-hero"),
     },
 ]
 
 FOOTER_COLUMNS = [
-    ("Product", [("/models", "Models"), ("/pricing", "Pricing"), ("/playground", "Playground"), ("/changelog", "Changelog"), ("/status", "Status")]),
+    ("Our research", [("/blog", "Research index"), ("/blog/tool-calling-in-production", "Tool use"), ("/blog/faster-first-tokens", "Latency"), ("/models", "Model cards")]),
     ("Models", [("/models/dumb-1", "dumb-1"), ("/models/dumb-1-mini", "dumb-1-mini"), ("/models/dumb-1-long", "dumb-1-long"), ("/models/dumb-0", "dumb-0 (legacy)")]),
-    ("Developers", [("/docs", "Docs"), ("/docs/quickstart", "Quickstart"), ("/reference", "API reference"), ("/openapi.json", "OpenAPI spec"), ("/docs/sdks", "SDKs")]),
-    ("Customers", [("/customers", "Stories"), ("/customers/lantern-legal", "Legal"), ("/customers/brightloaf", "Retail"), ("/customers/mossgrove-schools", "Education")]),
-    ("Company", [("/about", "About"), ("/careers", "Careers"), ("/blog", "Blog"), ("/contact", "Contact")]),
+    ("API Platform", [("/platform", "Platform overview"), ("/pricing", "Pricing"), ("/dashboard/keys", "API log in"), ("/docs", "Documentation"), ("/status", "Status")]),
+    ("For business", [("/customers", "Customer stories"), ("/pricing", "Plans"), ("/contact", "Contact sales")]),
+    ("Company", [("/about", "About us"), ("/careers", "Careers"), ("/blog", "News"), ("/changelog", "Changelog")]),
+    ("Terms and policies", [("/about", "Terms of use"), ("/about", "Privacy policy"), ("/docs/authentication", "Security"), ("/about", "Other policies")]),
+]
+
+NEWS = [
+    ("/models/dumb-1-long", "art-dusk", "Introducing dumb-1-long", "Product", "Nov 20, 2026"),
+    ("/blog/tool-calling-in-production", "art-sage", "Tool use in production", "Research", "Nov 26, 2026"),
+    ("/blog/understanding-your-bill", "art-sand", "Reading your bill", "Platform", "Nov 12, 2026"),
+    ("/blog/faster-first-tokens", "art-sky", "Faster first tokens", "Engineering", "Oct 29, 2026"),
 ]
 
 CUSTOMERS = [

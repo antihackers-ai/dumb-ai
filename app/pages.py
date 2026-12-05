@@ -10,7 +10,12 @@ router = APIRouter(include_in_schema=False, default_response_class=HTMLResponse)
 @router.get("/")
 def home(request: Request):
     return render(request, "marketing/home.html", "home", use_cases=content.USE_CASES, customers=content.CUSTOMERS,
-                  logo_wall=content.LOGO_WALL, posts=content.POSTS)
+                  logo_wall=content.LOGO_WALL, posts=content.POSTS, news=content.NEWS)
+
+
+@router.get("/platform")
+def platform(request: Request):
+    return render(request, "marketing/platform.html", "platform", customers=content.CUSTOMERS)
 
 
 @router.get("/models")

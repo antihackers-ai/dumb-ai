@@ -1,0 +1,36 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Models | DumbAI Platform{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Models</h1><p class="muted">Every model your project can call. Prices are per 1,000 tokens.</p></div>
+  <div class="segmented"><a class="active" href="/dashboard/models">All</a><a href="/dashboard/models">Chat</a><a href="/dashboard/models">Long context</a></div>
+</div>
+<div class="model-card-grid">
+  {% set glyph_colors = ["#7fe0bf", "#93c1f5", "#f5c07a", "#a3a3a3"] %}
+  {% for model in models %}
+  <article class="model-tile">
+    <div class="model-tile-head">
+      <span class="model-glyph" style="background: {{ glyph_colors[loop.index0] }}">{{ {"dumb-1": "d1", "dumb-1-mini": "d1m", "dumb-1-long": "d1L", "dumb-0": "d0"}[model.id] }}</span>
+      <div><h3>{{ model.id }}</h3><span class="muted small">{{ model.status }}</span></div>
+      <span class="pill {{ 'pill-green' if model.badge == 'Flagship' else 'pill-quiet' }}">{{ model.badge }}</span>
+    </div>
+    <p>{{ model.description }}</p>
+    <div class="capabilities">
+      <span class="chip">Text in</span><span class="chip">Text out</span>
+      {% if model.tools %}<span class="chip">Tool calling</span>{% endif %}
+      <span class="chip">Streaming</span>
+    </div>
+    <dl>
+      <div><dt>Context</dt><dd>{{ "{:,}".format(model.context) }}</dd></div>
+      <div><dt>Max output</dt><dd>{{ "{:,}".format(model.max_output) }}</dd></div>
+      <div><dt>Price / 1K</dt><dd>${{ model.price }}</dd></div>
+      <div><dt>First token</dt><dd>{{ model.speed }}</dd></div>
+    </dl>
+    <div class="model-tile-actions">
+      <a href="/playground?prompt={{ model.example_prompt | urlencode }}" class="button button-ink">Open in playground</a>
+      <a href="/models/{{ model.id }}" class="button button-quiet">Model card</a>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

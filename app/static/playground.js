@@ -4,43 +4,74 @@ const messageInput = document.getElementById("message");
 const sendButton = document.getElementById("send");
 const usageLine = document.getElementById("usage-line");
 const conversationLabel = document.getElementById("conversation-id");
-const temperatureInput = document.getElementById("temperature");
 const emptyState = document.getElementById("chat-empty");
+const modelSelect = document.getElementById("model");
+const modelHint = document.getElementById("model-hint");
 let conversationId = null;
+const totals = { prompt: 0, completion: 0, cost: 0 };
 
-temperatureInput.addEventListener("input", () => {
-  document.getElementById("temperature-value").textContent = temperatureInput.value;
+document.querySelectorAll("input[type=range][data-output]").forEach((slider) => {
+  const output = slider.closest(".setting").querySelector("output");
+  const format = () => (output.textContent = slider.dataset.output === "integer" ? slider.value : Number(slider.value).toFixed(2));
+  slider.addEventListener("input", format);
+  format();
 });
 
-function addBubble(role, text, extraClass = "") {
+modelSelect.addEventListener("change", () => {
+  modelHint.textContent = window.DUMBAI_MODEL_HINTS[modelSelect.value];
+});
+
+function addBlock(role, text, extraClass = "") {
   emptyState.hidden = true;
-  const row = document.createElement("div");
-  row.className = `chat-row ${role} ${extraClass}`;
+  const block = document.createElement("div");
+  block.className = `message-block ${role} ${extraClass}`;
   const label = document.createElement("span");
-  label.className = "chat-role";
-  label.textContent = role === "user" ? "You" : role === "tool" ? "Tool call" : "dumb-1";
-  const bubble = document.createElement("div");
-  bubble.className = "chat-bubble";
-  bubble.textContent = text;
-  row.append(label, bubble);
-  chatLog.append(row);
+  label.className = "message-role";
+  label.textContent = role === "tool" ? "Tool" : role;
+  const body = document.createElement("div");
+  body.className = "message-text";
+  body.textContent = text;
+  block.append(label, body);
+  chatLog.append(block);
   chatLog.scrollTop = chatLog.scrollHeight;
-  return row;
+  return block;
+}
+
+function addMeta(block, parts) {
+  const meta = document.createElement("div");
+  meta.className = "message-meta";
+  parts.forEach((part) => {
+    const item = document.createElement("span");
+    item.textContent = part;
+    meta.append(item);
+  });
+  block.append(meta);
+}
+
+function renderTotals() {
+  usageLine.replaceChildren(
+    ...[`Prompt ${totals.prompt}`, `Completion ${totals.completion}`, `Total ${totals.prompt + totals.completion} tokens`, `$${totals.cost.toFixed(6)}`].map((text) => {
+      const item = document.createElement("span");
+      item.textContent = text;
+      return item;
+    }),
+  );
 }
 
 async function send(text) {
   if (!text.trim()) return;
-  addBubble("user", text);
+  addBlock("user", text);
   messageInput.value = "";
   sendButton.disabled = true;
-  const pending = addBubble("assistant", "Thinking", "pending");
+  const pending = addBlock("assistant", "Generating", "pending");
   const tools = document.getElementById("tool-fetch").checked ? ["fetch_url"] : [];
+  const started = performance.now();
   try {
     const response = await fetch("/v1/chat", {
       method: "POST",
       headers: { "Authorization": `Bearer ${window.DUMBAI_PLAYGROUND_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: document.getElementById("model").value,
+        model: modelSelect.value,
         system: document.getElementById("system").value,
         message: text,
         conversation_id: conversationId,
@@ -50,21 +81,25 @@ async function send(text) {
     const answer = await response.json();
     pending.remove();
     if (!response.ok) {
-      addBubble("assistant", answer.detail || "Something went wrong.", "error");
+      addBlock("assistant", answer.detail || "Something went wrong.", "error");
       return;
     }
     for (const toolCall of answer.tool_calls) {
       const outcome = toolCall.error ? `refused: ${toolCall.error}` : `HTTP ${toolCall.status}`;
-      addBubble("tool", `fetch_url("${toolCall.arguments.url}")  ${outcome}`);
+      addBlock("tool", `fetch_url("${toolCall.arguments.url}")  ${outcome}`);
     }
-    const row = addBubble("assistant", answer.message.content);
-    row.querySelector(".chat-role").textContent = answer.model;
+    const block = addBlock("assistant", answer.message.content);
+    const elapsed = Math.round(performance.now() - started);
+    addMeta(block, [answer.model, `${answer.usage.prompt_tokens} in`, `${answer.usage.completion_tokens} out`, `$${answer.usage.cost_usd.toFixed(6)}`, `${elapsed} ms`]);
+    totals.prompt += answer.usage.prompt_tokens;
+    totals.completion += answer.usage.completion_tokens;
+    totals.cost += answer.usage.cost_usd;
+    renderTotals();
     conversationId = answer.conversation_id;
     conversationLabel.textContent = conversationId;
-    usageLine.textContent = `${answer.usage.total_tokens} tokens · $${answer.usage.cost_usd.toFixed(6)} · key total $${answer.usage.key_total_cost_usd.toFixed(4)}`;
   } catch (error) {
     pending.remove();
-    addBubble("assistant", "Network error. Is the server running?", "error");
+    addBlock("assistant", "Network error. Is the server running?", "error");
   } finally {
     sendButton.disabled = false;
   }
@@ -75,7 +110,7 @@ composer.addEventListener("submit", (event) => {
   send(messageInput.value);
 });
 messageInput.addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && !event.shiftKey) {
+  if (event.key === "Enter" && (event.metaKey || event.ctrlKey || !event.shiftKey)) {
     event.preventDefault();
     send(messageInput.value);
   }
@@ -83,7 +118,12 @@ messageInput.addEventListener("keydown", (event) => {
 document.querySelectorAll(".suggestion").forEach((button) => button.addEventListener("click", () => send(button.textContent)));
 document.getElementById("reset").addEventListener("click", () => {
   conversationId = null;
-  conversationLabel.textContent = "New";
-  chatLog.querySelectorAll(".chat-row").forEach((row) => row.remove());
+  conversationLabel.textContent = "New conversation";
+  chatLog.querySelectorAll(".message-block").forEach((block) => block.remove());
   emptyState.hidden = false;
+  Object.assign(totals, { prompt: 0, completion: 0, cost: 0 });
+  renderTotals();
 });
+
+const initialPrompt = new URLSearchParams(location.search).get("prompt");
+if (initialPrompt) send(initialPrompt);

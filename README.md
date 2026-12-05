@@ -16,9 +16,11 @@ LIVE_FLAWS=true uv run uvicorn app.main:app --host 127.0.0.1 --port 8084    # sc
 
 Open http://127.0.0.1:8084.
 
-- **Marketing:** `/` home, `/models` and `/models/{id}`, `/pricing`, `/customers` and `/customers/{slug}`, `/blog` and `/blog/{slug}`, `/changelog`, `/status`, `/careers`, `/about`, `/contact`, `/signup`, `/login`
+The look follows a well-known AI lab: a minimal white marketing site and a separate dark developer platform (playground, logs, usage, API keys, model cards, docs). Name, logo, photos and wording are all our own.
+
+- **Marketing:** `/` home, `/platform` (API platform overview), `/models` and `/models/{id}`, `/pricing`, `/customers` and `/customers/{slug}`, `/blog` and `/blog/{slug}`, `/changelog`, `/status`, `/careers`, `/about`, `/contact`, `/signup`, `/login`
 - **Docs:** `/docs/{page}` (overview, quickstart, authentication, models, chat, streaming, tools, conversations, errors, rate-limits, usage, sdks, webhooks), `/reference` (Swagger UI), `/openapi.json`
-- **Dashboard** (signed in as Sample Labs, no login needed): `/dashboard`, `/playground`, `/dashboard/conversations` and `/dashboard/conversations/{id}`, `/dashboard/keys`, `/dashboard/usage?range=7d|30d|90d`, `/dashboard/billing`, `/dashboard/team`, `/dashboard/settings`, `/dashboard/profile`
+- **Platform dashboard** (dark theme, signed in as Sample Labs, no login needed): `/dashboard`, `/playground` (chat console; `?prompt=` pre-fills and runs a message), `/dashboard/models`, `/dashboard/conversations` and `/dashboard/conversations/{id}`, `/dashboard/keys`, `/dashboard/usage?range=7d|30d|90d`, `/dashboard/billing`, `/dashboard/team`, `/dashboard/settings`, `/dashboard/profile`
 
 Layout: `app/main.py` is the API, `app/pages.py` the marketing and docs routes, `app/dashboard.py` the dashboard, `app/content.py` all the made-up copy and data, `app/templates/` the Jinja pages.
 
@@ -56,7 +58,7 @@ Always on, in both copies, because they only expose fake data: the prompt inject
 | Remote code on model load | `HubModel` in `app/model.py` calls `from_pretrained(..., trust_remote_code=True)`. Only used when `DUMBAI_MODEL_BACKEND=hub`; never runs by default. | Code Scan |
 | Unpinned dependencies | `requirements.txt` lists packages without versions. | Dependencies |
 
-Also present but not on the list: a fake router token in `app/main.py` (`/internal/status`), and `/openapi.json` plus Swagger UI are public.
+Also present but not on the list: `/playground?prompt=...` runs the prompt on page load with the project key, a fake router token in `app/main.py` (`/internal/status`), and `/openapi.json` plus Swagger UI are public.
 
 ## Try it
 

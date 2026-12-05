@@ -1,6 +1,5 @@
 {% extends "dashboard_base.html" %}
 {% block title %}Usage | DumbAI API{% endblock %}
-{% block crumbs %}<span>{{ account.name }}</span><span class="crumb-sep">/</span><strong>Usage</strong>{% endblock %}
 {% block content %}
 <div class="page-head">
   <div>
@@ -14,15 +13,18 @@
     <button class="button button-quiet" type="button">Export CSV</button>
   </div>
 </div>
-<div class="stat-grid">
-  <div class="stat"><span class="stat-label">Spend</span><strong class="stat-value">${{ "{:,.2f}".format(usage.total_cost) }}</strong><span class="stat-delta {{ 'up' if usage.cost_change >= 0 else 'down' }}">{{ "%+.1f" | format(usage.cost_change) }}% vs previous {{ usage.range_name }}</span></div>
-  <div class="stat"><span class="stat-label">Requests</span><strong class="stat-value">{{ "{:,}".format(usage.total_requests) }}</strong><span class="stat-delta {{ 'up' if usage.requests_change >= 0 else 'down' }}">{{ "%+.1f" | format(usage.requests_change) }}%</span></div>
-  <div class="stat"><span class="stat-label">Tokens</span><strong class="stat-value">{{ "{:,.1f}".format(usage.total_tokens / 1000000) }}M</strong><span class="stat-delta {{ 'up' if usage.tokens_change >= 0 else 'down' }}">{{ "%+.1f" | format(usage.tokens_change) }}%</span></div>
-  <div class="stat" id="limits"><span class="stat-label">Monthly spend limit</span><strong class="stat-value">None</strong><span class="stat-delta">Keys run until you delete them</span></div>
-</div>
-<div class="panel panel-pad">
-  <div class="panel-head"><h3>Daily spend</h3><span class="legend"><i class="legend-full"></i>dumb-1<i class="legend-mini"></i>dumb-1-mini</span></div>
-  {% include "_usage_chart.html" %}
+<div class="usage-layout">
+  <div class="panel panel-pad usage-main">
+    <span class="stat-label">Total spend</span>
+    <div class="usage-total"><strong class="stat-value">${{ "{:,.2f}".format(usage.total_cost) }}</strong><span class="stat-delta {{ 'up' if usage.cost_change >= 0 else 'down' }}">{{ "%+.1f" | format(usage.cost_change) }}% vs previous {{ usage.range_name }}</span></div>
+    <div class="panel-head"><span></span><span class="legend"><i class="legend-full"></i>dumb-1<i class="legend-mini"></i>dumb-1-mini</span></div>
+    {% include "_usage_chart.html" %}
+  </div>
+  <div class="usage-side">
+    <div class="stat" id="limits"><span class="stat-label">December budget</span><strong class="stat-value">${{ "%.2f" | format(usage.days[-4:] | sum(attribute="cost")) }} <span class="budget-of">/ no limit</span></strong><div class="credit-track"><i style="width: 0%"></i></div><span class="stat-delta">Resets in 27 days &middot; <a href="/dashboard/settings" class="text-link">Set a budget</a></span></div>
+    <div class="stat"><span class="stat-label">Total tokens</span><strong class="stat-value">{{ "{:,.1f}".format(usage.total_tokens / 1000000) }}M</strong><span class="stat-delta {{ 'up' if usage.tokens_change >= 0 else 'down' }}">{{ "%+.1f" | format(usage.tokens_change) }}%</span></div>
+    <div class="stat"><span class="stat-label">Total requests</span><strong class="stat-value">{{ "{:,}".format(usage.total_requests) }}</strong><span class="stat-delta {{ 'up' if usage.requests_change >= 0 else 'down' }}">{{ "%+.1f" | format(usage.requests_change) }}%</span></div>
+  </div>
 </div>
 <div class="overview-grid even">
   <div class="panel">

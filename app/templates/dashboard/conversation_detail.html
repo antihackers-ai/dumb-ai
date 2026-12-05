@@ -4,6 +4,7 @@
 {% block content %}
 <div class="page-head">
   <div>
+    <a href="/dashboard/conversations" class="back-link">&larr; Logs</a>
     <h1 class="mono">{{ conversation.id }}</h1>
     <p class="muted">Started {{ conversation.created[:16].replace("T", " ") }} UTC &middot; {{ conversation.messages | length }} messages</p>
   </div>

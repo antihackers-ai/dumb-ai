@@ -10,7 +10,7 @@ python3 -I ../dumb-image-generator/generate.py image-spec.json app/static/images
 
 ## hero.jpg
 
-- Where: Home hero (a code card overlaps its lower left)
+- Where: Spare (was the earlier home hero)
 - Aspect ratio: 3:4, 1344 x 1800 px
 
 > A software developer in her thirties sits at a pale oak desk by a tall window in a quiet modern studio in late morning, leaning back slightly and smiling at a laptop whose screen is turned away from the camera. A ceramic coffee cup, a closed linen notebook and a small potted olive tree on the desk. Background softly out of focus with white plaster walls and long shadows. Vertical composition with clean negative space in the lower left. Editorial documentary photography, shot on a 35mm full-frame camera with a 50mm lens at f/2, soft natural window light, warm neutral palette of oat, stone, charcoal and off-white with one small muted vermilion accent, fine film grain, calm and premium, realistic people, no text, no logos, no readable screens, no brand marks. Full-bleed, the scene fills the entire frame edge to edge, no borders or margins. Any laptop is a generic unbranded matte grey laptop with a completely plain lid, no logo or emblem of any kind.
@@ -38,7 +38,7 @@ python3 -I ../dumb-image-generator/generate.py image-spec.json app/static/images
 
 ## studio-wide.jpg
 
-- Where: Home enterprise band (left side darkened under text)
+- Where: Home 'DumbAI for business' Enterprise card
 - Aspect ratio: 16:9, 1800 x 1004 px
 
 > Wide shot of a calm open-plan studio at golden hour, long pale oak tables with a few people working quietly on laptops, large steel-framed windows letting warm low sun stream in, plants and shelves of books, deep shadows on the left side of the frame leaving space for an overlaid quote. Editorial documentary photography, shot on a 35mm full-frame camera with a 50mm lens at f/2, soft natural window light, warm neutral palette of oat, stone, charcoal and off-white with one small muted vermilion accent, fine film grain, calm and premium, realistic people, no text, no logos, no readable screens, no brand marks. Full-bleed, the scene fills the entire frame edge to edge, no borders or margins.
@@ -189,3 +189,59 @@ python3 -I ../dumb-image-generator/generate.py image-spec.json app/static/images
 - Aspect ratio: 16:9, 1800 x 1004 px
 
 > Abstract still life: a large faceted clear glass prism standing on a smooth dark charcoal stone slab, a single sharp beam of warm sunlight passing through it and splitting into a vivid soft rainbow spectrum that spreads across the stone, deep dark background, dramatic chiaroscuro, minimal and precise, macro product photography, no text, no logos. Full-bleed, the scene fills the entire frame edge to edge, no borders or margins.
+
+## hero-abstract.jpg
+
+- Where: Platform overview hero
+- Aspect ratio: 16:9, 1800 x 1004 px
+
+> Abstract macro photograph of warm light passing through several overlapping curved sheets of frosted translucent glass, soft layered gradients from cream to sand with a thin glowing vermilion edge where the sheets overlap, shallow depth of field, serene and luminous. Fine art still life photography, soft diffused light, warm palette of cream, oat, sand and charcoal with one muted vermilion accent, calm, minimal, precise, gentle film grain, no people, no text, no logos, no letters or symbols. Full-bleed, the scene fills the entire frame edge to edge, no borders or margins.
+
+## news-long.jpg
+
+- Where: Home 'Latest research' list
+- Aspect ratio: 4:3, 1800 x 1344 px
+
+> A tall neat stack of hundreds of cream paper sheets seen from the side so the edges form fine horizontal lines, one sheet slightly pulled out in muted vermilion, on a pale stone surface. Fine art still life photography, soft diffused light, warm palette of cream, oat, sand and charcoal with one muted vermilion accent, calm, minimal, precise, gentle film grain, no people, no text, no logos, no letters or symbols. Full-bleed, the scene fills the entire frame edge to edge, no borders or margins.
+
+## news-research.jpg
+
+- Where: Home 'Latest research' list
+- Aspect ratio: 4:3, 1800 x 1344 px
+
+> A single drop of muted vermilion ink diffusing into clear water in soft billowing plumes against a warm cream background, frozen mid-motion. Fine art still life photography, soft diffused light, warm palette of cream, oat, sand and charcoal with one muted vermilion accent, calm, minimal, precise, gentle film grain, no people, no text, no logos, no letters or symbols. Full-bleed, the scene fills the entire frame edge to edge, no borders or margins.
+
+## news-platform.jpg
+
+- Where: Home 'Latest research' list
+- Aspect ratio: 4:3, 1800 x 1344 px
+
+> Overhead view of a precise grid of small pale wooden blocks on a sand-colored linen surface, one block painted muted vermilion and slightly raised, long soft shadows. Fine art still life photography, soft diffused light, warm palette of cream, oat, sand and charcoal with one muted vermilion accent, calm, minimal, precise, gentle film grain, no people, no text, no logos, no letters or symbols. Full-bleed, the scene fills the entire frame edge to edge, no borders or margins.
+
+## art-sky.jpg
+
+- Where: Home 'Recent news' card
+- Aspect ratio: 1:1, 1800 x 1800 px
+
+> Pale sky blue melting into soft white and a band of warm peach near the bottom. Soft-focus abstract painting, large blurred overlapping color fields with gentle grain and subtle brush texture, calm and luminous, no shapes that read as objects, no people, no text, no logos, no letters or symbols. Full-bleed, the color fills the entire frame edge to edge, no borders or margins.
+
+## art-sage.jpg
+
+- Where: Home 'Recent news' card
+- Aspect ratio: 1:1, 1800 x 1800 px
+
+> Sage green and mint fading into cream, with a faint warm yellow glow in one corner. Soft-focus abstract painting, large blurred overlapping color fields with gentle grain and subtle brush texture, calm and luminous, no shapes that read as objects, no people, no text, no logos, no letters or symbols. Full-bleed, the color fills the entire frame edge to edge, no borders or margins.
+
+## art-dusk.jpg
+
+- Where: Home 'Recent news' card
+- Aspect ratio: 1:1, 1800 x 1800 px
+
+> Deep navy fading into dusty rose and a soft warm orange horizon glow. Soft-focus abstract painting, large blurred overlapping color fields with gentle grain and subtle brush texture, calm and luminous, no shapes that read as objects, no people, no text, no logos, no letters or symbols. Full-bleed, the color fills the entire frame edge to edge, no borders or margins.
+
+## art-sand.jpg
+
+- Where: Home 'Recent news' card
+- Aspect ratio: 1:1, 1800 x 1800 px
+
+> Warm sand, apricot and soft terracotta fields blending into off-white. Soft-focus abstract painting, large blurred overlapping color fields with gentle grain and subtle brush texture, calm and luminous, no shapes that read as objects, no people, no text, no logos, no letters or symbols. Full-bleed, the color fills the entire frame edge to edge, no borders or margins.
